@@ -1,0 +1,33 @@
+{
+  "project": "ceo-kpi-ontology",
+  "project_type": "full",
+  "created_at": "2026-03-20",
+  "current_phase": 8,
+  "iteration_count": 3,
+  "current_iteration": {
+    "iteration": 3,
+    "plan": "docs/iteration3_plan.md",
+    "scope": "세그먼트 확장 (21→52변수), 교차 인과 분석",
+    "started_at": "2026-03-20",
+    "completed_at": "2026-03-20"
+  },
+  "phases": {
+    "1": {"status": "completed", "lead": "product-manager"},
+    "2": {"status": "completed", "lead": "product-manager"},
+    "3": {"status": "completed", "lead": "data-analyst", "note": "iteration 3 - 52변수 세그먼트 교차 Granger 분석"},
+    "4": {"status": "completed", "lead": "product-manager", "note": "iteration 3 - relations.yaml v2.0.0 (51노드, 51엣지)"},
+    "5": {"status": "completed", "lead": "ai-developer", "note": "iteration 3 - 엔진 세그먼트 드릴다운 지원"},
+    "6": {"status": "completed", "lead": "backend-developer", "parallel": "frontend-developer"},
+    "7": {"status": "completed", "lead": "ux-planner"},
+    "8": {"status": "completed", "lead": "qa-engineer", "note": "iteration 3 - 핸드오프 문서 갱신"}
+  },
+  "iteration_history": {
+    "1": {"scope": "59주 18변수 Granger 인과 분석", "result": "relations.yaml v1.1.0"},
+    "2": {"scope": "21변수 확장, VAR 모델, 계절성 분리", "result": "detrended 분석, VAR Granger 검증"},
+    "3": {"scope": "52변수 세그먼트 확장, 86쌍 교차상관, 18쌍 Granger 유의", "result": "relations.yaml v2.0.0, 엔진 세그먼트 지원"}
+  },
+  "references": {
+    "v1_project": "C:\\Users\\user\\Desktop\\프로젝트\\tving-flow-dynamics",
+    "kpi_agent": "C:\\Users\\user\\Desktop\\프로젝트\\ceo-kpi-agent"
+  }
+}

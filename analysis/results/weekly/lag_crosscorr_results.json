@@ -1,0 +1,340 @@
+{
+  "pairs": [
+    {
+      "x": "usr_DAU",
+      "x_kr": "일활성사용자",
+      "y": "con_WH",
+      "y_kr": "총시청시간",
+      "best_lag": 0,
+      "best_r": 0.8457,
+      "lag_profile": {
+        "lag_-4": 0.3648,
+        "lag_-3": 0.5192,
+        "lag_-2": 0.6083,
+        "lag_-1": 0.6932,
+        "lag_0": 0.8457,
+        "lag_1": 0.6377,
+        "lag_2": 0.5214,
+        "lag_3": 0.3581,
+        "lag_4": 0.2152
+      },
+      "temporal_relation": "concurrent",
+      "interpretation": "일활성사용자(usr_DAU)와 총시청시간(con_WH)은 동시에 움직임"
+    },
+    {
+      "x": "usr_DAU",
+      "x_kr": "일활성사용자",
+      "y": "usr_PU",
+      "y_kr": "구독자수",
+      "best_lag": 4,
+      "best_r": 0.5542,
+      "lag_profile": {
+        "lag_-4": -0.13,
+        "lag_-3": -0.0176,
+        "lag_-2": 0.078,
+        "lag_-1": 0.1657,
+        "lag_0": 0.2403,
+        "lag_1": 0.3367,
+        "lag_2": 0.4308,
+        "lag_3": 0.4923,
+        "lag_4": 0.5542
+      },
+      "temporal_relation": "leading",
+      "interpretation": "일활성사용자(usr_DAU)이 구독자수(usr_PU)보다 4주 선행"
+    },
+    {
+      "x": "con_WH",
+      "x_kr": "총시청시간",
+      "y": "usr_PC",
+      "y_kr": "해지",
+      "best_lag": -3,
+      "best_r": -0.3641,
+      "lag_profile": {
+        "lag_-4": -0.2938,
+        "lag_-3": -0.3641,
+        "lag_-2": -0.3217,
+        "lag_-1": -0.282,
+        "lag_0": -0.2061,
+        "lag_1": -0.1075,
+        "lag_2": -0.0832,
+        "lag_3": -0.0765,
+        "lag_4": -0.0364
+      },
+      "temporal_relation": "lagging",
+      "interpretation": "해지(usr_PC)이 총시청시간(con_WH)보다 3주 선행"
+    },
+    {
+      "x": "con_UAP",
+      "x_kr": "콘텐츠구독기여",
+      "y": "usr_PA",
+      "y_kr": "신규구독",
+      "best_lag": 0,
+      "best_r": 0.8671,
+      "lag_profile": {
+        "lag_-4": 0.0115,
+        "lag_-3": 0.1352,
+        "lag_-2": 0.23,
+        "lag_-1": 0.4835,
+        "lag_0": 0.8671,
+        "lag_1": 0.4695,
+        "lag_2": 0.1991,
+        "lag_3": 0.0671,
+        "lag_4": -0.1338
+      },
+      "temporal_relation": "concurrent",
+      "interpretation": "콘텐츠구독기여(con_UAP)와 신규구독(usr_PA)은 동시에 움직임"
+    },
+    {
+      "x": "con_WHPU",
+      "x_kr": "인당시청시간",
+      "y": "usr_PCR",
+      "y_kr": "해지율",
+      "best_lag": -4,
+      "best_r": 0.1283,
+      "lag_profile": {
+        "lag_-4": 0.1283,
+        "lag_-3": 0.0743,
+        "lag_-2": 0.1044,
+        "lag_-1": 0.0619,
+        "lag_0": 0.0643,
+        "lag_1": 0.0634,
+        "lag_2": 0.0132,
+        "lag_3": -0.0183,
+        "lag_4": -0.024
+      },
+      "temporal_relation": "lagging",
+      "interpretation": "해지율(usr_PCR)이 인당시청시간(con_WHPU)보다 4주 선행"
+    },
+    {
+      "x": "stickiness",
+      "x_kr": "충성도(DAU/WAU)",
+      "y": "usr_PCR",
+      "y_kr": "해지율",
+      "best_lag": 1,
+      "best_r": -0.3818,
+      "lag_profile": {
+        "lag_-4": -0.1393,
+        "lag_-3": -0.2245,
+        "lag_-2": -0.2528,
+        "lag_-1": -0.3505,
+        "lag_0": -0.3755,
+        "lag_1": -0.3818,
+        "lag_2": -0.3671,
+        "lag_3": -0.3487,
+        "lag_4": -0.3079
+      },
+      "temporal_relation": "leading",
+      "interpretation": "충성도(DAU/WAU)(stickiness)이 해지율(usr_PCR)보다 1주 선행"
+    },
+    {
+      "x": "con_WE",
+      "x_kr": "쇼츠진입수",
+      "y": "con_WG",
+      "y_kr": "쇼츠집중수",
+      "best_lag": 0,
+      "best_r": 0.9529,
+      "lag_profile": {
+        "lag_-4": 0.674,
+        "lag_-3": 0.6674,
+        "lag_-2": 0.7259,
+        "lag_-1": 0.8408,
+        "lag_0": 0.9529,
+        "lag_1": 0.8111,
+        "lag_2": 0.6583,
+        "lag_3": 0.5706,
+        "lag_4": 0.5743
+      },
+      "temporal_relation": "concurrent",
+      "interpretation": "쇼츠진입수(con_WE)와 쇼츠집중수(con_WG)은 동시에 움직임"
+    },
+    {
+      "x": "con_UAP",
+      "x_kr": "콘텐츠구독기여",
+      "y": "usr_PU",
+      "y_kr": "구독자수",
+      "best_lag": -4,
+      "best_r": 0.1942,
+      "lag_profile": {
+        "lag_-4": 0.1942,
+        "lag_-3": 0.187,
+        "lag_-2": 0.1721,
+        "lag_-1": 0.1504,
+        "lag_0": 0.1716,
+        "lag_1": 0.1836,
+        "lag_2": 0.1737,
+        "lag_3": 0.0981,
+        "lag_4": 0.1009
+      },
+      "temporal_relation": "lagging",
+      "interpretation": "구독자수(usr_PU)이 콘텐츠구독기여(con_UAP)보다 4주 선행"
+    },
+    {
+      "x": "usr_PA",
+      "x_kr": "신규구독",
+      "y": "usr_PU",
+      "y_kr": "구독자수",
+      "best_lag": 1,
+      "best_r": 0.3538,
+      "lag_profile": {
+        "lag_-4": 0.2802,
+        "lag_-3": 0.3014,
+        "lag_-2": 0.3096,
+        "lag_-1": 0.3107,
+        "lag_0": 0.3369,
+        "lag_1": 0.3538,
+        "lag_2": 0.3466,
+        "lag_3": 0.2947,
+        "lag_4": 0.2864
+      },
+      "temporal_relation": "leading",
+      "interpretation": "신규구독(usr_PA)이 구독자수(usr_PU)보다 1주 선행"
+    },
+    {
+      "x": "usr_PC",
+      "x_kr": "해지",
+      "y": "usr_PU",
+      "y_kr": "구독자수",
+      "best_lag": -4,
+      "best_r": 0.4455,
+      "lag_profile": {
+        "lag_-4": 0.4455,
+        "lag_-3": 0.4141,
+        "lag_-2": 0.3338,
+        "lag_-1": 0.2151,
+        "lag_0": 0.0687,
+        "lag_1": -0.0471,
+        "lag_2": -0.1474,
+        "lag_3": -0.216,
+        "lag_4": -0.2397
+      },
+      "temporal_relation": "lagging",
+      "interpretation": "구독자수(usr_PU)이 해지(usr_PC)보다 4주 선행"
+    },
+    {
+      "x": "con_WH",
+      "x_kr": "총시청시간",
+      "y": "con_WHPU",
+      "y_kr": "인당시청시간",
+      "best_lag": 0,
+      "best_r": 0.6844,
+      "lag_profile": {
+        "lag_-4": 0.3464,
+        "lag_-3": 0.46,
+        "lag_-2": 0.5177,
+        "lag_-1": 0.5127,
+        "lag_0": 0.6844,
+        "lag_1": 0.4435,
+        "lag_2": 0.3485,
+        "lag_3": 0.2182,
+        "lag_4": 0.0446
+      },
+      "temporal_relation": "concurrent",
+      "interpretation": "총시청시간(con_WH)와 인당시청시간(con_WHPU)은 동시에 움직임"
+    },
+    {
+      "x": "usr_WAU",
+      "x_kr": "주활성사용자",
+      "y": "usr_DAU",
+      "y_kr": "일활성사용자",
+      "best_lag": 0,
+      "best_r": 0.5341,
+      "lag_profile": {
+        "lag_-4": 0.2665,
+        "lag_-3": 0.2774,
+        "lag_-2": 0.3235,
+        "lag_-1": 0.3674,
+        "lag_0": 0.5341,
+        "lag_1": 0.3052,
+        "lag_2": 0.1536,
+        "lag_3": 0.033,
+        "lag_4": -0.1145
+      },
+      "temporal_relation": "concurrent",
+      "interpretation": "주활성사용자(usr_WAU)와 일활성사용자(usr_DAU)은 동시에 움직임"
+    },
+    {
+      "x": "con_UAR",
+      "x_kr": "콘텐츠가입기여",
+      "y": "con_WH",
+      "y_kr": "총시청시간",
+      "best_lag": 4,
+      "best_r": -0.2502,
+      "lag_profile": {
+        "lag_-4": -0.1139,
+        "lag_-3": -0.1919,
+        "lag_-2": -0.146,
+        "lag_-1": -0.1021,
+        "lag_0": 0.0686,
+        "lag_1": 0.0297,
+        "lag_2": -0.0665,
+        "lag_3": -0.1623,
+        "lag_4": -0.2502
+      },
+      "temporal_relation": "leading",
+      "interpretation": "콘텐츠가입기여(con_UAR)이 총시청시간(con_WH)보다 4주 선행"
+    },
+    {
+      "x": "usr_NRS",
+      "x_kr": "순증",
+      "y": "usr_PU",
+      "y_kr": "구독자수",
+      "best_lag": 4,
+      "best_r": 0.4216,
+      "lag_profile": {
+        "lag_-4": -0.2912,
+        "lag_-3": -0.245,
+        "lag_-2": -0.1536,
+        "lag_-1": -0.0262,
+        "lag_0": 0.1448,
+        "lag_1": 0.2762,
+        "lag_2": 0.3749,
+        "lag_3": 0.4016,
+        "lag_4": 0.4216
+      },
+      "temporal_relation": "leading",
+      "interpretation": "순증(usr_NRS)이 구독자수(usr_PU)보다 4주 선행"
+    },
+    {
+      "x": "con_WG",
+      "x_kr": "쇼츠집중수",
+      "y": "stickiness",
+      "y_kr": "충성도(DAU/WAU)",
+      "best_lag": -1,
+      "best_r": 0.7761,
+      "lag_profile": {
+        "lag_-4": 0.7178,
+        "lag_-3": 0.7178,
+        "lag_-2": 0.7585,
+        "lag_-1": 0.7761,
+        "lag_0": 0.7422,
+        "lag_1": 0.6886,
+        "lag_2": 0.6132,
+        "lag_3": 0.5703,
+        "lag_4": 0.524
+      },
+      "temporal_relation": "lagging",
+      "interpretation": "충성도(DAU/WAU)(stickiness)이 쇼츠집중수(con_WG)보다 1주 선행"
+    },
+    {
+      "x": "con_WHPS",
+      "x_kr": "시작당시청시간",
+      "y": "usr_PCR",
+      "y_kr": "해지율",
+      "best_lag": 1,
+      "best_r": 0.146,
+      "lag_profile": {
+        "lag_-4": -0.0487,
+        "lag_-3": 0.0546,
+        "lag_-2": 0.1128,
+        "lag_-1": 0.1374,
+        "lag_0": 0.1371,
+        "lag_1": 0.146,
+        "lag_2": 0.1419,
+        "lag_3": 0.1388,
+        "lag_4": 0.1265
+      },
+      "temporal_relation": "leading",
+      "interpretation": "시작당시청시간(con_WHPS)이 해지율(usr_PCR)보다 1주 선행"
+    }
+  ]
+}

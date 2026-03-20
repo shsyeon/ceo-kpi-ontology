@@ -1,0 +1,535 @@
+{
+  "model": "VAR(1)",
+  "variables": [
+    "usr_DAU",
+    "con_WH",
+    "usr_PU",
+    "usr_PCR"
+  ],
+  "variable_labels": {
+    "usr_DAU": "DAU(일활성)",
+    "con_WH": "총시청시간",
+    "usr_PU": "구독자수",
+    "usr_PCR": "해지율"
+  },
+  "differenced": true,
+  "n_obs": 58,
+  "adf_original": {
+    "usr_DAU": {
+      "adf_stat": -2.2936,
+      "p_value": 0.174,
+      "is_stationary": false,
+      "lags_used": 0
+    },
+    "con_WH": {
+      "adf_stat": -2.686,
+      "p_value": 0.0765,
+      "is_stationary": false,
+      "lags_used": 0
+    },
+    "usr_PU": {
+      "adf_stat": -1.3107,
+      "p_value": 0.6243,
+      "is_stationary": false,
+      "lags_used": 1
+    },
+    "usr_PCR": {
+      "adf_stat": -2.7292,
+      "p_value": 0.0691,
+      "is_stationary": false,
+      "lags_used": 0
+    }
+  },
+  "adf_differenced": {
+    "usr_DAU": {
+      "adf_stat": -9.5699,
+      "p_value": 0.0,
+      "is_stationary": true
+    },
+    "con_WH": {
+      "adf_stat": -10.1046,
+      "p_value": 0.0,
+      "is_stationary": true
+    },
+    "usr_PU": {
+      "adf_stat": -3.1935,
+      "p_value": 0.0204,
+      "is_stationary": true
+    },
+    "usr_PCR": {
+      "adf_stat": -7.2477,
+      "p_value": 0.0,
+      "is_stationary": true
+    }
+  },
+  "lag_selection": {
+    "aic": 1,
+    "bic": 1,
+    "hqic": 1
+  },
+  "equations": {
+    "usr_DAU": {
+      "label": "DAU(일활성)",
+      "significant_predictors": {},
+      "all_params": {
+        "const": {
+          "coef": -2639.36476,
+          "p_value": 0.8069
+        },
+        "L1.usr_DAU": {
+          "coef": -0.326445,
+          "p_value": 0.1382
+        },
+        "L1.con_WH": {
+          "coef": 0.001871,
+          "p_value": 0.8668
+        },
+        "L1.usr_PU": {
+          "coef": 0.229489,
+          "p_value": 0.1656
+        },
+        "L1.usr_PCR": {
+          "coef": -3918.966381,
+          "p_value": 0.6476
+        }
+      }
+    },
+    "con_WH": {
+      "label": "총시청시간",
+      "significant_predictors": {},
+      "all_params": {
+        "const": {
+          "coef": -68159.833489,
+          "p_value": 0.7463
+        },
+        "L1.usr_DAU": {
+          "coef": 0.879794,
+          "p_value": 0.8378
+        },
+        "L1.con_WH": {
+          "coef": -0.373094,
+          "p_value": 0.0864
+        },
+        "L1.usr_PU": {
+          "coef": 2.742418,
+          "p_value": 0.3958
+        },
+        "L1.usr_PCR": {
+          "coef": -72189.588021,
+          "p_value": 0.6661
+        }
+      }
+    },
+    "usr_PU": {
+      "label": "구독자수",
+      "significant_predictors": {
+        "L1.usr_PU": {
+          "coef": 0.736928,
+          "p_value": 0.0
+        }
+      },
+      "all_params": {
+        "const": {
+          "coef": 1804.330289,
+          "p_value": 0.7955
+        },
+        "L1.usr_DAU": {
+          "coef": -0.049865,
+          "p_value": 0.7254
+        },
+        "L1.con_WH": {
+          "coef": -0.006268,
+          "p_value": 0.3834
+        },
+        "L1.usr_PU": {
+          "coef": 0.736928,
+          "p_value": 0.0
+        },
+        "L1.usr_PCR": {
+          "coef": -782.230339,
+          "p_value": 0.8875
+        }
+      }
+    },
+    "usr_PCR": {
+      "label": "해지율",
+      "significant_predictors": {},
+      "all_params": {
+        "const": {
+          "coef": -0.025578,
+          "p_value": 0.8867
+        },
+        "L1.usr_DAU": {
+          "coef": -4e-06,
+          "p_value": 0.2253
+        },
+        "L1.con_WH": {
+          "coef": 0.0,
+          "p_value": 0.1635
+        },
+        "L1.usr_PU": {
+          "coef": 5e-06,
+          "p_value": 0.078
+        },
+        "L1.usr_PCR": {
+          "coef": 0.135561,
+          "p_value": 0.3416
+        }
+      }
+    }
+  },
+  "granger_causality_var": {
+    "con_WH→usr_DAU": {
+      "causing": "con_WH",
+      "causing_kr": "총시청시간",
+      "caused": "usr_DAU",
+      "caused_kr": "DAU(일활성)",
+      "f_stat": 0.0281,
+      "p_value": 0.867,
+      "significant": false
+    },
+    "usr_PU→usr_DAU": {
+      "causing": "usr_PU",
+      "causing_kr": "구독자수",
+      "caused": "usr_DAU",
+      "caused_kr": "DAU(일활성)",
+      "f_stat": 1.9221,
+      "p_value": 0.1671,
+      "significant": false
+    },
+    "usr_PCR→usr_DAU": {
+      "causing": "usr_PCR",
+      "causing_kr": "해지율",
+      "caused": "usr_DAU",
+      "caused_kr": "DAU(일활성)",
+      "f_stat": 0.209,
+      "p_value": 0.6481,
+      "significant": false
+    },
+    "usr_DAU→con_WH": {
+      "causing": "usr_DAU",
+      "causing_kr": "DAU(일활성)",
+      "caused": "con_WH",
+      "caused_kr": "총시청시간",
+      "f_stat": 0.0419,
+      "p_value": 0.838,
+      "significant": false
+    },
+    "usr_PU→con_WH": {
+      "causing": "usr_PU",
+      "causing_kr": "구독자수",
+      "caused": "con_WH",
+      "caused_kr": "총시청시간",
+      "f_stat": 0.721,
+      "p_value": 0.3968,
+      "significant": false
+    },
+    "usr_PCR→con_WH": {
+      "causing": "usr_PCR",
+      "causing_kr": "해지율",
+      "caused": "con_WH",
+      "caused_kr": "총시청시간",
+      "f_stat": 0.1862,
+      "p_value": 0.6665,
+      "significant": false
+    },
+    "usr_DAU→usr_PU": {
+      "causing": "usr_DAU",
+      "causing_kr": "DAU(일활성)",
+      "caused": "usr_PU",
+      "caused_kr": "구독자수",
+      "f_stat": 0.1233,
+      "p_value": 0.7258,
+      "significant": false
+    },
+    "con_WH→usr_PU": {
+      "causing": "con_WH",
+      "causing_kr": "총시청시간",
+      "caused": "usr_PU",
+      "caused_kr": "구독자수",
+      "f_stat": 0.7597,
+      "p_value": 0.3844,
+      "significant": false
+    },
+    "usr_PCR→usr_PU": {
+      "causing": "usr_PCR",
+      "causing_kr": "해지율",
+      "caused": "usr_PU",
+      "caused_kr": "구독자수",
+      "f_stat": 0.02,
+      "p_value": 0.8876,
+      "significant": false
+    },
+    "usr_DAU→usr_PCR": {
+      "causing": "usr_DAU",
+      "causing_kr": "DAU(일활성)",
+      "caused": "usr_PCR",
+      "caused_kr": "해지율",
+      "f_stat": 1.4702,
+      "p_value": 0.2267,
+      "significant": false
+    },
+    "con_WH→usr_PCR": {
+      "causing": "con_WH",
+      "causing_kr": "총시청시간",
+      "caused": "usr_PCR",
+      "caused_kr": "해지율",
+      "f_stat": 1.9413,
+      "p_value": 0.165,
+      "significant": false
+    },
+    "usr_PU→usr_PCR": {
+      "causing": "usr_PU",
+      "causing_kr": "구독자수",
+      "caused": "usr_PCR",
+      "caused_kr": "해지율",
+      "f_stat": 3.1061,
+      "p_value": 0.0795,
+      "significant": false
+    }
+  },
+  "forecast_2w": {
+    "usr_DAU": {
+      "label": "DAU(일활성)",
+      "forecast_1w": 3496.91,
+      "forecast_2w": -4771.9,
+      "note": "차분값 예측 (원본 복원 필요)",
+      "level_1w": 1875271.91,
+      "level_2w": 1870500.01
+    },
+    "con_WH": {
+      "label": "총시청시간",
+      "forecast_1w": -300162.79,
+      "forecast_2w": 38042.37,
+      "note": "차분값 예측 (원본 복원 필요)",
+      "level_1w": 22497587.21,
+      "level_2w": 22535629.58
+    },
+    "usr_PU": {
+      "label": "구독자수",
+      "forecast_1w": 641.31,
+      "forecast_2w": 3868.78,
+      "note": "차분값 예측 (원본 복원 필요)",
+      "level_1w": 4635364.31,
+      "level_2w": 4639233.1
+    },
+    "usr_PCR": {
+      "label": "해지율",
+      "forecast_1w": 0.15,
+      "forecast_2w": -0.1,
+      "note": "차분값 예측 (원본 복원 필요)",
+      "level_1w": 3.64,
+      "level_2w": 3.55
+    }
+  },
+  "impulse_response": {
+    "usr_DAU→usr_DAU": {
+      "shock": "usr_DAU",
+      "shock_kr": "DAU(일활성)",
+      "response": "usr_DAU",
+      "response_kr": "DAU(일활성)",
+      "periods_0_to_4": [
+        1.0,
+        -0.326445,
+        0.114169,
+        -0.046507,
+        0.01321
+      ]
+    },
+    "usr_DAU→con_WH": {
+      "shock": "usr_DAU",
+      "shock_kr": "DAU(일활성)",
+      "response": "con_WH",
+      "response_kr": "총시청시간",
+      "periods_0_to_4": [
+        0.0,
+        0.879794,
+        -0.431687,
+        0.139644,
+        -0.104112
+      ]
+    },
+    "usr_DAU→usr_PU": {
+      "shock": "usr_DAU",
+      "shock_kr": "DAU(일활성)",
+      "response": "usr_PU",
+      "response_kr": "구독자수",
+      "periods_0_to_4": [
+        0.0,
+        -0.049865,
+        -0.02251,
+        -0.020227,
+        -0.012981
+      ]
+    },
+    "usr_DAU→usr_PCR": {
+      "shock": "usr_DAU",
+      "shock_kr": "DAU(일활성)",
+      "response": "usr_PCR",
+      "response_kr": "해지율",
+      "periods_0_to_4": [
+        0.0,
+        -4e-06,
+        1e-06,
+        -1e-06,
+        0.0
+      ]
+    },
+    "con_WH→usr_DAU": {
+      "shock": "con_WH",
+      "shock_kr": "총시청시간",
+      "response": "usr_DAU",
+      "response_kr": "DAU(일활성)",
+      "periods_0_to_4": [
+        0.0,
+        0.001871,
+        -0.00376,
+        0.001225,
+        -0.001074
+      ]
+    },
+    "con_WH→con_WH": {
+      "shock": "con_WH",
+      "shock_kr": "총시청시간",
+      "response": "con_WH",
+      "response_kr": "총시청시간",
+      "periods_0_to_4": [
+        1.0,
+        -0.373094,
+        0.105004,
+        -0.042323,
+        0.009304
+      ]
+    },
+    "con_WH→usr_PU": {
+      "shock": "con_WH",
+      "shock_kr": "총시청시간",
+      "response": "usr_PU",
+      "response_kr": "구독자수",
+      "periods_0_to_4": [
+        0.0,
+        -0.006268,
+        -0.002576,
+        -0.002291,
+        -0.001498
+      ]
+    },
+    "con_WH→usr_PCR": {
+      "shock": "con_WH",
+      "shock_kr": "총시청시간",
+      "response": "usr_PCR",
+      "response_kr": "해지율",
+      "periods_0_to_4": [
+        0.0,
+        0.0,
+        -0.0,
+        0.0,
+        -0.0
+      ]
+    },
+    "usr_PU→usr_DAU": {
+      "shock": "usr_PU",
+      "shock_kr": "구독자수",
+      "response": "usr_DAU",
+      "response_kr": "DAU(일활성)",
+      "periods_0_to_4": [
+        0.0,
+        0.229489,
+        0.080321,
+        0.077184,
+        0.048691
+      ]
+    },
+    "usr_PU→con_WH": {
+      "shock": "usr_PU",
+      "shock_kr": "구독자수",
+      "response": "con_WH",
+      "response_kr": "총시청시간",
+      "periods_0_to_4": [
+        0.0,
+        2.742418,
+        0.849496,
+        0.870965,
+        0.533628
+      ]
+    },
+    "usr_PU→usr_PU": {
+      "shock": "usr_PU",
+      "shock_kr": "구독자수",
+      "response": "usr_PU",
+      "response_kr": "구독자수",
+      "periods_0_to_4": [
+        1.0,
+        0.736928,
+        0.510636,
+        0.363904,
+        0.256617
+      ]
+    },
+    "usr_PU→usr_PCR": {
+      "shock": "usr_PU",
+      "shock_kr": "구독자수",
+      "response": "usr_PCR",
+      "response_kr": "해지율",
+      "periods_0_to_4": [
+        0.0,
+        5e-06,
+        4e-06,
+        3e-06,
+        2e-06
+      ]
+    },
+    "usr_PCR→usr_DAU": {
+      "shock": "usr_PCR",
+      "shock_kr": "해지율",
+      "response": "usr_DAU",
+      "response_kr": "DAU(일활성)",
+      "periods_0_to_4": [
+        0.0,
+        -3918.966381,
+        433.510228,
+        -180.082408,
+        9.052449
+      ]
+    },
+    "usr_PCR→con_WH": {
+      "shock": "usr_PCR",
+      "shock_kr": "해지율",
+      "response": "con_WH",
+      "response_kr": "총시청시간",
+      "periods_0_to_4": [
+        0.0,
+        -72189.588021,
+        11554.358949,
+        -4986.624702,
+        1150.730236
+      ]
+    },
+    "usr_PCR→usr_PU": {
+      "shock": "usr_PCR",
+      "shock_kr": "해지율",
+      "response": "usr_PU",
+      "response_kr": "구독자수",
+      "periods_0_to_4": [
+        0.0,
+        -782.230339,
+        -34.607356,
+        -129.965759,
+        -57.65291
+      ]
+    },
+    "usr_PCR→usr_PCR": {
+      "shock": "usr_PCR",
+      "shock_kr": "해지율",
+      "response": "usr_PCR",
+      "response_kr": "해지율",
+      "periods_0_to_4": [
+        1.0,
+        0.135561,
+        0.01333,
+        0.0027,
+        -0.000753
+      ]
+    }
+  }
+}

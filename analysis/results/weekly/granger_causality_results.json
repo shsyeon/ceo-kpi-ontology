@@ -1,0 +1,693 @@
+{
+  "tests": [
+    {
+      "x": "usr_DAU",
+      "x_kr": "일활성사용자",
+      "y": "con_WH",
+      "y_kr": "총시청시간",
+      "direction": "usr_DAU -> con_WH",
+      "direction_kr": "일활성사용자 -> 총시청시간",
+      "x_differenced": true,
+      "y_differenced": true,
+      "lag_pvalues": {
+        "lag_1": 0.7975,
+        "lag_2": 0.8504,
+        "lag_3": 0.613,
+        "lag_4": 0.8224
+      },
+      "significant_lags": [],
+      "is_granger_causal": false,
+      "best_lag": 3,
+      "best_pvalue": 0.613,
+      "interpretation": "일활성사용자(usr_DAU)이 총시청시간(con_WH)을 Granger-cause하지 않음 (min p=0.6130)"
+    },
+    {
+      "x": "con_WH",
+      "x_kr": "총시청시간",
+      "y": "usr_DAU",
+      "y_kr": "일활성사용자",
+      "direction": "con_WH -> usr_DAU",
+      "direction_kr": "총시청시간 -> 일활성사용자",
+      "x_differenced": true,
+      "y_differenced": true,
+      "lag_pvalues": {
+        "lag_1": 0.7398,
+        "lag_2": 0.9444,
+        "lag_3": 0.1554,
+        "lag_4": 0.1455
+      },
+      "significant_lags": [],
+      "is_granger_causal": false,
+      "best_lag": 4,
+      "best_pvalue": 0.1455,
+      "interpretation": "총시청시간(con_WH)이 일활성사용자(usr_DAU)을 Granger-cause하지 않음 (min p=0.1455)"
+    },
+    {
+      "x": "usr_DAU",
+      "x_kr": "일활성사용자",
+      "y": "usr_PU",
+      "y_kr": "구독자수",
+      "direction": "usr_DAU -> usr_PU",
+      "direction_kr": "일활성사용자 -> 구독자수",
+      "x_differenced": true,
+      "y_differenced": true,
+      "lag_pvalues": {
+        "lag_1": 0.0947,
+        "lag_2": 0.2456,
+        "lag_3": 0.3229,
+        "lag_4": 0.6203
+      },
+      "significant_lags": [],
+      "is_granger_causal": false,
+      "best_lag": 1,
+      "best_pvalue": 0.0947,
+      "interpretation": "일활성사용자(usr_DAU)이 구독자수(usr_PU)을 Granger-cause하지 않음 (min p=0.0947)"
+    },
+    {
+      "x": "usr_PU",
+      "x_kr": "구독자수",
+      "y": "usr_DAU",
+      "y_kr": "일활성사용자",
+      "direction": "usr_PU -> usr_DAU",
+      "direction_kr": "구독자수 -> 일활성사용자",
+      "x_differenced": true,
+      "y_differenced": true,
+      "lag_pvalues": {
+        "lag_1": 0.0998,
+        "lag_2": 0.1803,
+        "lag_3": 0.2896,
+        "lag_4": 0.0087
+      },
+      "significant_lags": [
+        4
+      ],
+      "is_granger_causal": true,
+      "best_lag": 4,
+      "best_pvalue": 0.0087,
+      "interpretation": "구독자수(usr_PU)이 일활성사용자(usr_DAU)을 Granger-cause함 (lag [4], min p=0.0087)"
+    },
+    {
+      "x": "con_WH",
+      "x_kr": "총시청시간",
+      "y": "usr_PC",
+      "y_kr": "해지",
+      "direction": "con_WH -> usr_PC",
+      "direction_kr": "총시청시간 -> 해지",
+      "x_differenced": true,
+      "y_differenced": false,
+      "lag_pvalues": {
+        "lag_1": 0.3715,
+        "lag_2": 0.6372,
+        "lag_3": 0.5794,
+        "lag_4": 0.8253
+      },
+      "significant_lags": [],
+      "is_granger_causal": false,
+      "best_lag": 1,
+      "best_pvalue": 0.3715,
+      "interpretation": "총시청시간(con_WH)이 해지(usr_PC)을 Granger-cause하지 않음 (min p=0.3715)"
+    },
+    {
+      "x": "usr_PC",
+      "x_kr": "해지",
+      "y": "con_WH",
+      "y_kr": "총시청시간",
+      "direction": "usr_PC -> con_WH",
+      "direction_kr": "해지 -> 총시청시간",
+      "x_differenced": false,
+      "y_differenced": true,
+      "lag_pvalues": {
+        "lag_1": 0.2371,
+        "lag_2": 0.4919,
+        "lag_3": 0.6507,
+        "lag_4": 0.4832
+      },
+      "significant_lags": [],
+      "is_granger_causal": false,
+      "best_lag": 1,
+      "best_pvalue": 0.2371,
+      "interpretation": "해지(usr_PC)이 총시청시간(con_WH)을 Granger-cause하지 않음 (min p=0.2371)"
+    },
+    {
+      "x": "con_UAP",
+      "x_kr": "콘텐츠구독기여",
+      "y": "usr_PA",
+      "y_kr": "신규구독",
+      "direction": "con_UAP -> usr_PA",
+      "direction_kr": "콘텐츠구독기여 -> 신규구독",
+      "x_differenced": false,
+      "y_differenced": false,
+      "lag_pvalues": {
+        "lag_1": 0.0455,
+        "lag_2": 0.0974,
+        "lag_3": 0.2152,
+        "lag_4": 0.0903
+      },
+      "significant_lags": [
+        1
+      ],
+      "is_granger_causal": true,
+      "best_lag": 1,
+      "best_pvalue": 0.0455,
+      "interpretation": "콘텐츠구독기여(con_UAP)이 신규구독(usr_PA)을 Granger-cause함 (lag [1], min p=0.0455)"
+    },
+    {
+      "x": "usr_PA",
+      "x_kr": "신규구독",
+      "y": "con_UAP",
+      "y_kr": "콘텐츠구독기여",
+      "direction": "usr_PA -> con_UAP",
+      "direction_kr": "신규구독 -> 콘텐츠구독기여",
+      "x_differenced": false,
+      "y_differenced": false,
+      "lag_pvalues": {
+        "lag_1": 0.3275,
+        "lag_2": 0.5183,
+        "lag_3": 0.7043,
+        "lag_4": 0.3215
+      },
+      "significant_lags": [],
+      "is_granger_causal": false,
+      "best_lag": 4,
+      "best_pvalue": 0.3215,
+      "interpretation": "신규구독(usr_PA)이 콘텐츠구독기여(con_UAP)을 Granger-cause하지 않음 (min p=0.3215)"
+    },
+    {
+      "x": "con_WHPU",
+      "x_kr": "인당시청시간",
+      "y": "usr_PCR",
+      "y_kr": "해지율",
+      "direction": "con_WHPU -> usr_PCR",
+      "direction_kr": "인당시청시간 -> 해지율",
+      "x_differenced": true,
+      "y_differenced": false,
+      "lag_pvalues": {
+        "lag_1": 0.3697,
+        "lag_2": 0.6643,
+        "lag_3": 0.565,
+        "lag_4": 0.7317
+      },
+      "significant_lags": [],
+      "is_granger_causal": false,
+      "best_lag": 1,
+      "best_pvalue": 0.3697,
+      "interpretation": "인당시청시간(con_WHPU)이 해지율(usr_PCR)을 Granger-cause하지 않음 (min p=0.3697)"
+    },
+    {
+      "x": "usr_PCR",
+      "x_kr": "해지율",
+      "y": "con_WHPU",
+      "y_kr": "인당시청시간",
+      "direction": "usr_PCR -> con_WHPU",
+      "direction_kr": "해지율 -> 인당시청시간",
+      "x_differenced": false,
+      "y_differenced": true,
+      "lag_pvalues": {
+        "lag_1": 0.9468,
+        "lag_2": 0.7289,
+        "lag_3": 0.6176,
+        "lag_4": 0.5721
+      },
+      "significant_lags": [],
+      "is_granger_causal": false,
+      "best_lag": 4,
+      "best_pvalue": 0.5721,
+      "interpretation": "해지율(usr_PCR)이 인당시청시간(con_WHPU)을 Granger-cause하지 않음 (min p=0.5721)"
+    },
+    {
+      "x": "stickiness",
+      "x_kr": "충성도(DAU/WAU)",
+      "y": "usr_PCR",
+      "y_kr": "해지율",
+      "direction": "stickiness -> usr_PCR",
+      "direction_kr": "충성도(DAU/WAU) -> 해지율",
+      "x_differenced": true,
+      "y_differenced": false,
+      "lag_pvalues": {
+        "lag_1": 0.6475,
+        "lag_2": 0.9223,
+        "lag_3": 0.9994,
+        "lag_4": 0.9863
+      },
+      "significant_lags": [],
+      "is_granger_causal": false,
+      "best_lag": 1,
+      "best_pvalue": 0.6475,
+      "interpretation": "충성도(DAU/WAU)(stickiness)이 해지율(usr_PCR)을 Granger-cause하지 않음 (min p=0.6475)"
+    },
+    {
+      "x": "usr_PCR",
+      "x_kr": "해지율",
+      "y": "stickiness",
+      "y_kr": "충성도(DAU/WAU)",
+      "direction": "usr_PCR -> stickiness",
+      "direction_kr": "해지율 -> 충성도(DAU/WAU)",
+      "x_differenced": false,
+      "y_differenced": true,
+      "lag_pvalues": {
+        "lag_1": 0.5813,
+        "lag_2": 0.1672,
+        "lag_3": 0.2773,
+        "lag_4": 0.2351
+      },
+      "significant_lags": [],
+      "is_granger_causal": false,
+      "best_lag": 2,
+      "best_pvalue": 0.1672,
+      "interpretation": "해지율(usr_PCR)이 충성도(DAU/WAU)(stickiness)을 Granger-cause하지 않음 (min p=0.1672)"
+    },
+    {
+      "x": "con_WE",
+      "x_kr": "쇼츠진입수",
+      "y": "con_WG",
+      "y_kr": "쇼츠집중수",
+      "direction": "con_WE -> con_WG",
+      "direction_kr": "쇼츠진입수 -> 쇼츠집중수",
+      "x_differenced": true,
+      "y_differenced": true,
+      "lag_pvalues": {
+        "lag_1": 0.3282,
+        "lag_2": 0.4563,
+        "lag_3": 0.2053,
+        "lag_4": 0.4018
+      },
+      "significant_lags": [],
+      "is_granger_causal": false,
+      "best_lag": 3,
+      "best_pvalue": 0.2053,
+      "interpretation": "쇼츠진입수(con_WE)이 쇼츠집중수(con_WG)을 Granger-cause하지 않음 (min p=0.2053)"
+    },
+    {
+      "x": "con_WG",
+      "x_kr": "쇼츠집중수",
+      "y": "con_WE",
+      "y_kr": "쇼츠진입수",
+      "direction": "con_WG -> con_WE",
+      "direction_kr": "쇼츠집중수 -> 쇼츠진입수",
+      "x_differenced": true,
+      "y_differenced": true,
+      "lag_pvalues": {
+        "lag_1": 0.2578,
+        "lag_2": 0.388,
+        "lag_3": 0.3824,
+        "lag_4": 0.3153
+      },
+      "significant_lags": [],
+      "is_granger_causal": false,
+      "best_lag": 1,
+      "best_pvalue": 0.2578,
+      "interpretation": "쇼츠집중수(con_WG)이 쇼츠진입수(con_WE)을 Granger-cause하지 않음 (min p=0.2578)"
+    },
+    {
+      "x": "con_UAP",
+      "x_kr": "콘텐츠구독기여",
+      "y": "usr_PU",
+      "y_kr": "구독자수",
+      "direction": "con_UAP -> usr_PU",
+      "direction_kr": "콘텐츠구독기여 -> 구독자수",
+      "x_differenced": false,
+      "y_differenced": true,
+      "lag_pvalues": {
+        "lag_1": 0.2684,
+        "lag_2": 0.5316,
+        "lag_3": 0.3979,
+        "lag_4": 0.6706
+      },
+      "significant_lags": [],
+      "is_granger_causal": false,
+      "best_lag": 1,
+      "best_pvalue": 0.2684,
+      "interpretation": "콘텐츠구독기여(con_UAP)이 구독자수(usr_PU)을 Granger-cause하지 않음 (min p=0.2684)"
+    },
+    {
+      "x": "usr_PU",
+      "x_kr": "구독자수",
+      "y": "con_UAP",
+      "y_kr": "콘텐츠구독기여",
+      "direction": "usr_PU -> con_UAP",
+      "direction_kr": "구독자수 -> 콘텐츠구독기여",
+      "x_differenced": true,
+      "y_differenced": false,
+      "lag_pvalues": {
+        "lag_1": 0.3536,
+        "lag_2": 0.3147,
+        "lag_3": 0.52,
+        "lag_4": 0.904
+      },
+      "significant_lags": [],
+      "is_granger_causal": false,
+      "best_lag": 2,
+      "best_pvalue": 0.3147,
+      "interpretation": "구독자수(usr_PU)이 콘텐츠구독기여(con_UAP)을 Granger-cause하지 않음 (min p=0.3147)"
+    },
+    {
+      "x": "usr_PA",
+      "x_kr": "신규구독",
+      "y": "usr_PU",
+      "y_kr": "구독자수",
+      "direction": "usr_PA -> usr_PU",
+      "direction_kr": "신규구독 -> 구독자수",
+      "x_differenced": false,
+      "y_differenced": true,
+      "lag_pvalues": {
+        "lag_1": 0.4514,
+        "lag_2": 0.7375,
+        "lag_3": 0.7445,
+        "lag_4": 0.8807
+      },
+      "significant_lags": [],
+      "is_granger_causal": false,
+      "best_lag": 1,
+      "best_pvalue": 0.4514,
+      "interpretation": "신규구독(usr_PA)이 구독자수(usr_PU)을 Granger-cause하지 않음 (min p=0.4514)"
+    },
+    {
+      "x": "usr_PU",
+      "x_kr": "구독자수",
+      "y": "usr_PA",
+      "y_kr": "신규구독",
+      "direction": "usr_PU -> usr_PA",
+      "direction_kr": "구독자수 -> 신규구독",
+      "x_differenced": true,
+      "y_differenced": false,
+      "lag_pvalues": {
+        "lag_1": 0.7278,
+        "lag_2": 0.4338,
+        "lag_3": 0.6294,
+        "lag_4": 0.8566
+      },
+      "significant_lags": [],
+      "is_granger_causal": false,
+      "best_lag": 2,
+      "best_pvalue": 0.4338,
+      "interpretation": "구독자수(usr_PU)이 신규구독(usr_PA)을 Granger-cause하지 않음 (min p=0.4338)"
+    },
+    {
+      "x": "usr_PC",
+      "x_kr": "해지",
+      "y": "usr_PU",
+      "y_kr": "구독자수",
+      "direction": "usr_PC -> usr_PU",
+      "direction_kr": "해지 -> 구독자수",
+      "x_differenced": false,
+      "y_differenced": true,
+      "lag_pvalues": {
+        "lag_1": 0.1585,
+        "lag_2": 0.3639,
+        "lag_3": 0.3694,
+        "lag_4": 0.6761
+      },
+      "significant_lags": [],
+      "is_granger_causal": false,
+      "best_lag": 1,
+      "best_pvalue": 0.1585,
+      "interpretation": "해지(usr_PC)이 구독자수(usr_PU)을 Granger-cause하지 않음 (min p=0.1585)"
+    },
+    {
+      "x": "usr_PU",
+      "x_kr": "구독자수",
+      "y": "usr_PC",
+      "y_kr": "해지",
+      "direction": "usr_PU -> usr_PC",
+      "direction_kr": "구독자수 -> 해지",
+      "x_differenced": true,
+      "y_differenced": false,
+      "lag_pvalues": {
+        "lag_1": 0.7398,
+        "lag_2": 0.9285,
+        "lag_3": 0.9702,
+        "lag_4": 0.7399
+      },
+      "significant_lags": [],
+      "is_granger_causal": false,
+      "best_lag": 1,
+      "best_pvalue": 0.7398,
+      "interpretation": "구독자수(usr_PU)이 해지(usr_PC)을 Granger-cause하지 않음 (min p=0.7398)"
+    },
+    {
+      "x": "con_WH",
+      "x_kr": "총시청시간",
+      "y": "con_WHPU",
+      "y_kr": "인당시청시간",
+      "direction": "con_WH -> con_WHPU",
+      "direction_kr": "총시청시간 -> 인당시청시간",
+      "x_differenced": true,
+      "y_differenced": true,
+      "lag_pvalues": {
+        "lag_1": 0.042,
+        "lag_2": 0.1229,
+        "lag_3": 0.3273,
+        "lag_4": 0.4051
+      },
+      "significant_lags": [
+        1
+      ],
+      "is_granger_causal": true,
+      "best_lag": 1,
+      "best_pvalue": 0.042,
+      "interpretation": "총시청시간(con_WH)이 인당시청시간(con_WHPU)을 Granger-cause함 (lag [1], min p=0.0420)"
+    },
+    {
+      "x": "con_WHPU",
+      "x_kr": "인당시청시간",
+      "y": "con_WH",
+      "y_kr": "총시청시간",
+      "direction": "con_WHPU -> con_WH",
+      "direction_kr": "인당시청시간 -> 총시청시간",
+      "x_differenced": true,
+      "y_differenced": true,
+      "lag_pvalues": {
+        "lag_1": 0.0023,
+        "lag_2": 0.0107,
+        "lag_3": 0.0302,
+        "lag_4": 0.1026
+      },
+      "significant_lags": [
+        1,
+        2,
+        3
+      ],
+      "is_granger_causal": true,
+      "best_lag": 1,
+      "best_pvalue": 0.0023,
+      "interpretation": "인당시청시간(con_WHPU)이 총시청시간(con_WH)을 Granger-cause함 (lag [1, 2, 3], min p=0.0023)"
+    },
+    {
+      "x": "usr_WAU",
+      "x_kr": "주활성사용자",
+      "y": "usr_DAU",
+      "y_kr": "일활성사용자",
+      "direction": "usr_WAU -> usr_DAU",
+      "direction_kr": "주활성사용자 -> 일활성사용자",
+      "x_differenced": false,
+      "y_differenced": true,
+      "lag_pvalues": {
+        "lag_1": 0.031,
+        "lag_2": 0.0416,
+        "lag_3": 0.1071,
+        "lag_4": 0.1709
+      },
+      "significant_lags": [
+        1,
+        2
+      ],
+      "is_granger_causal": true,
+      "best_lag": 1,
+      "best_pvalue": 0.031,
+      "interpretation": "주활성사용자(usr_WAU)이 일활성사용자(usr_DAU)을 Granger-cause함 (lag [1, 2], min p=0.0310)"
+    },
+    {
+      "x": "usr_DAU",
+      "x_kr": "일활성사용자",
+      "y": "usr_WAU",
+      "y_kr": "주활성사용자",
+      "direction": "usr_DAU -> usr_WAU",
+      "direction_kr": "일활성사용자 -> 주활성사용자",
+      "x_differenced": true,
+      "y_differenced": false,
+      "lag_pvalues": {
+        "lag_1": 0.2235,
+        "lag_2": 0.6369,
+        "lag_3": 0.8341,
+        "lag_4": 0.3622
+      },
+      "significant_lags": [],
+      "is_granger_causal": false,
+      "best_lag": 1,
+      "best_pvalue": 0.2235,
+      "interpretation": "일활성사용자(usr_DAU)이 주활성사용자(usr_WAU)을 Granger-cause하지 않음 (min p=0.2235)"
+    },
+    {
+      "x": "con_UAR",
+      "x_kr": "콘텐츠가입기여",
+      "y": "con_WH",
+      "y_kr": "총시청시간",
+      "direction": "con_UAR -> con_WH",
+      "direction_kr": "콘텐츠가입기여 -> 총시청시간",
+      "x_differenced": false,
+      "y_differenced": true,
+      "lag_pvalues": {
+        "lag_1": 0.8669,
+        "lag_2": 0.3878,
+        "lag_3": 0.2076,
+        "lag_4": 0.4649
+      },
+      "significant_lags": [],
+      "is_granger_causal": false,
+      "best_lag": 3,
+      "best_pvalue": 0.2076,
+      "interpretation": "콘텐츠가입기여(con_UAR)이 총시청시간(con_WH)을 Granger-cause하지 않음 (min p=0.2076)"
+    },
+    {
+      "x": "con_WH",
+      "x_kr": "총시청시간",
+      "y": "con_UAR",
+      "y_kr": "콘텐츠가입기여",
+      "direction": "con_WH -> con_UAR",
+      "direction_kr": "총시청시간 -> 콘텐츠가입기여",
+      "x_differenced": true,
+      "y_differenced": false,
+      "lag_pvalues": {
+        "lag_1": 0.881,
+        "lag_2": 0.8683,
+        "lag_3": 0.9029,
+        "lag_4": 0.8899
+      },
+      "significant_lags": [],
+      "is_granger_causal": false,
+      "best_lag": 2,
+      "best_pvalue": 0.8683,
+      "interpretation": "총시청시간(con_WH)이 콘텐츠가입기여(con_UAR)을 Granger-cause하지 않음 (min p=0.8683)"
+    },
+    {
+      "x": "usr_NRS",
+      "x_kr": "순증",
+      "y": "usr_PU",
+      "y_kr": "구독자수",
+      "direction": "usr_NRS -> usr_PU",
+      "direction_kr": "순증 -> 구독자수",
+      "x_differenced": false,
+      "y_differenced": true,
+      "lag_pvalues": {
+        "lag_1": 0.0314,
+        "lag_2": 0.0869,
+        "lag_3": 0.2097,
+        "lag_4": 0.4931
+      },
+      "significant_lags": [
+        1
+      ],
+      "is_granger_causal": true,
+      "best_lag": 1,
+      "best_pvalue": 0.0314,
+      "interpretation": "순증(usr_NRS)이 구독자수(usr_PU)을 Granger-cause함 (lag [1], min p=0.0314)"
+    },
+    {
+      "x": "usr_PU",
+      "x_kr": "구독자수",
+      "y": "usr_NRS",
+      "y_kr": "순증",
+      "direction": "usr_PU -> usr_NRS",
+      "direction_kr": "구독자수 -> 순증",
+      "x_differenced": true,
+      "y_differenced": false,
+      "lag_pvalues": {
+        "lag_1": 0.5283,
+        "lag_2": 0.6112,
+        "lag_3": 0.8664,
+        "lag_4": 0.9877
+      },
+      "significant_lags": [],
+      "is_granger_causal": false,
+      "best_lag": 1,
+      "best_pvalue": 0.5283,
+      "interpretation": "구독자수(usr_PU)이 순증(usr_NRS)을 Granger-cause하지 않음 (min p=0.5283)"
+    },
+    {
+      "x": "con_WG",
+      "x_kr": "쇼츠집중수",
+      "y": "stickiness",
+      "y_kr": "충성도(DAU/WAU)",
+      "direction": "con_WG -> stickiness",
+      "direction_kr": "쇼츠집중수 -> 충성도(DAU/WAU)",
+      "x_differenced": true,
+      "y_differenced": true,
+      "lag_pvalues": {
+        "lag_1": 0.8003,
+        "lag_2": 0.509,
+        "lag_3": 0.6696,
+        "lag_4": 0.4823
+      },
+      "significant_lags": [],
+      "is_granger_causal": false,
+      "best_lag": 4,
+      "best_pvalue": 0.4823,
+      "interpretation": "쇼츠집중수(con_WG)이 충성도(DAU/WAU)(stickiness)을 Granger-cause하지 않음 (min p=0.4823)"
+    },
+    {
+      "x": "stickiness",
+      "x_kr": "충성도(DAU/WAU)",
+      "y": "con_WG",
+      "y_kr": "쇼츠집중수",
+      "direction": "stickiness -> con_WG",
+      "direction_kr": "충성도(DAU/WAU) -> 쇼츠집중수",
+      "x_differenced": true,
+      "y_differenced": true,
+      "lag_pvalues": {
+        "lag_1": 0.2237,
+        "lag_2": 0.2636,
+        "lag_3": 0.5324,
+        "lag_4": 0.0759
+      },
+      "significant_lags": [],
+      "is_granger_causal": false,
+      "best_lag": 4,
+      "best_pvalue": 0.0759,
+      "interpretation": "충성도(DAU/WAU)(stickiness)이 쇼츠집중수(con_WG)을 Granger-cause하지 않음 (min p=0.0759)"
+    },
+    {
+      "x": "con_WHPS",
+      "x_kr": "시작당시청시간",
+      "y": "usr_PCR",
+      "y_kr": "해지율",
+      "direction": "con_WHPS -> usr_PCR",
+      "direction_kr": "시작당시청시간 -> 해지율",
+      "x_differenced": true,
+      "y_differenced": false,
+      "lag_pvalues": {
+        "lag_1": 0.6997,
+        "lag_2": 0.9068,
+        "lag_3": 0.9887,
+        "lag_4": 0.972
+      },
+      "significant_lags": [],
+      "is_granger_causal": false,
+      "best_lag": 1,
+      "best_pvalue": 0.6997,
+      "interpretation": "시작당시청시간(con_WHPS)이 해지율(usr_PCR)을 Granger-cause하지 않음 (min p=0.6997)"
+    },
+    {
+      "x": "usr_PCR",
+      "x_kr": "해지율",
+      "y": "con_WHPS",
+      "y_kr": "시작당시청시간",
+      "direction": "usr_PCR -> con_WHPS",
+      "direction_kr": "해지율 -> 시작당시청시간",
+      "x_differenced": false,
+      "y_differenced": true,
+      "lag_pvalues": {
+        "lag_1": 0.9312,
+        "lag_2": 0.8117,
+        "lag_3": 0.6064,
+        "lag_4": 0.2213
+      },
+      "significant_lags": [],
+      "is_granger_causal": false,
+      "best_lag": 4,
+      "best_pvalue": 0.2213,
+      "interpretation": "해지율(usr_PCR)이 시작당시청시간(con_WHPS)을 Granger-cause하지 않음 (min p=0.2213)"
+    }
+  ],
+  "alpha": 0.05,
+  "max_lag": 4
+}

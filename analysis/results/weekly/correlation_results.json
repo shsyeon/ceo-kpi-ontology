@@ -1,0 +1,193 @@
+{
+  "metadata": {
+    "analysis_date": "2026-03-20",
+    "n_weeks": 59,
+    "week_range": [
+      "2025-01-06",
+      "2026-02-16"
+    ],
+    "data_sources": [
+      "subscriber_weekly.csv",
+      "traffic_weekly.csv",
+      "viewing_wh_weekly.csv"
+    ]
+  },
+  "pearson_correlations": [
+    {
+      "pair": [
+        "usr_DAU",
+        "con_WH"
+      ],
+      "pearson_r": 0.8457,
+      "t_statistic": 11.965,
+      "p_value_approx": 0.0,
+      "strength": "Strong",
+      "direction": "positive",
+      "significant_at_005": true
+    },
+    {
+      "pair": [
+        "usr_PA",
+        "usr_PU"
+      ],
+      "pearson_r": 0.3369,
+      "t_statistic": 2.702,
+      "p_value_approx": 0.006896,
+      "strength": "Weak",
+      "direction": "positive",
+      "significant_at_005": true
+    },
+    {
+      "pair": [
+        "usr_PC",
+        "usr_PU"
+      ],
+      "pearson_r": 0.0687,
+      "t_statistic": 0.52,
+      "p_value_approx": 0.603018,
+      "strength": "Negligible",
+      "direction": "positive",
+      "significant_at_005": false
+    },
+    {
+      "pair": [
+        "usr_PU",
+        "usr_DAU"
+      ],
+      "pearson_r": 0.2403,
+      "t_statistic": 1.869,
+      "p_value_approx": 0.061619,
+      "strength": "Weak",
+      "direction": "positive",
+      "significant_at_005": false
+    },
+    {
+      "pair": [
+        "con_WH",
+        "usr_PC"
+      ],
+      "pearson_r": -0.2061,
+      "t_statistic": -1.59,
+      "p_value_approx": 0.111777,
+      "strength": "Weak",
+      "direction": "negative",
+      "significant_at_005": false
+    },
+    {
+      "pair": [
+        "stickiness",
+        "usr_PCR"
+      ],
+      "pearson_r": -0.3755,
+      "t_statistic": -3.059,
+      "p_value_approx": 0.002222,
+      "strength": "Weak",
+      "direction": "negative",
+      "significant_at_005": true
+    }
+  ],
+  "elasticity_log_log_ols": [
+    {
+      "x": "usr_DAU",
+      "y": "con_WH",
+      "elasticity_beta": 1.1337,
+      "intercept": 0.5902,
+      "r_squared": 0.7117,
+      "se_beta": 0.0956,
+      "ci_95": [
+        0.9463,
+        1.321
+      ]
+    }
+  ],
+  "full_correlation_matrix": {
+    "columns": [
+      "usr_PU",
+      "usr_PA",
+      "usr_PC",
+      "usr_PCR",
+      "usr_NRS",
+      "usr_DAU",
+      "usr_WAU",
+      "stickiness",
+      "con_WH"
+    ],
+    "values": {
+      "usr_PU__usr_PU": 1.0,
+      "usr_PU__usr_PA": 0.3369,
+      "usr_PU__usr_PC": 0.0687,
+      "usr_PU__usr_PCR": -0.1293,
+      "usr_PU__usr_NRS": 0.1448,
+      "usr_PU__usr_DAU": 0.2403,
+      "usr_PU__usr_WAU": 0.5733,
+      "usr_PU__stickiness": -0.2968,
+      "usr_PU__con_WH": -0.1249,
+      "usr_PA__usr_PA": 1.0,
+      "usr_PA__usr_PC": 0.3711,
+      "usr_PA__usr_PCR": 0.2978,
+      "usr_PA__usr_NRS": 0.2558,
+      "usr_PA__usr_DAU": 0.284,
+      "usr_PA__usr_WAU": 0.4624,
+      "usr_PA__stickiness": -0.1546,
+      "usr_PA__con_WH": 0.1683,
+      "usr_PC__usr_PC": 1.0,
+      "usr_PC__usr_PCR": 0.9777,
+      "usr_PC__usr_NRS": -0.8028,
+      "usr_PC__usr_DAU": -0.2591,
+      "usr_PC__usr_WAU": 0.1475,
+      "usr_PC__stickiness": -0.4294,
+      "usr_PC__con_WH": -0.2061,
+      "usr_PCR__usr_PCR": 1.0,
+      "usr_PCR__usr_NRS": -0.8266,
+      "usr_PCR__usr_DAU": -0.3059,
+      "usr_PCR__usr_WAU": 0.0392,
+      "usr_PCR__stickiness": -0.3755,
+      "usr_PCR__con_WH": -0.1906,
+      "usr_NRS__usr_NRS": 1.0,
+      "usr_NRS__usr_DAU": 0.4521,
+      "usr_NRS__usr_WAU": 0.1434,
+      "usr_NRS__stickiness": 0.3477,
+      "usr_NRS__con_WH": 0.3226,
+      "usr_DAU__usr_DAU": 1.0,
+      "usr_DAU__usr_WAU": 0.5341,
+      "usr_DAU__stickiness": 0.5676,
+      "usr_DAU__con_WH": 0.8457,
+      "usr_WAU__usr_WAU": 1.0,
+      "usr_WAU__stickiness": -0.3916,
+      "usr_WAU__con_WH": 0.2557,
+      "stickiness__stickiness": 1.0,
+      "stickiness__con_WH": 0.6692,
+      "con_WH__con_WH": 1.0
+    }
+  },
+  "high_correlation_pairs": [
+    {
+      "pair": [
+        "usr_PC",
+        "usr_PCR"
+      ],
+      "r": 0.9777
+    },
+    {
+      "pair": [
+        "usr_PC",
+        "usr_NRS"
+      ],
+      "r": -0.8028
+    },
+    {
+      "pair": [
+        "usr_PCR",
+        "usr_NRS"
+      ],
+      "r": -0.8266
+    },
+    {
+      "pair": [
+        "usr_DAU",
+        "con_WH"
+      ],
+      "r": 0.8457
+    }
+  ]
+}

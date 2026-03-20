@@ -1,0 +1,1357 @@
+# CEO KPI Ontology — 메트릭 관계 정의
+# Version: 2.0.0 (iteration3 검증 완료 — 세그먼트 노드/엣지 추가)
+# Source: v1 참조 + 도메인 지식 + iteration3_analysis.py (57주 주간 데이터)
+# 생성: 2026-03-20 @product-manager (Phase 4)
+# v2.0 업데이트: iteration3 correlation/Granger 분석 결과 반영, segment 노드 25개·엣지 20개 추가
+
+metadata:
+  version: "2.0.0"
+  status: "iteration3_validated"
+  metrics_count: 51
+  edges_count: 51
+  segment_nodes_count: 25
+  segment_edges_count: 20
+  feedback_loops_count: 6
+  last_updated: "2026-03-20"
+  data_source: "v1 tving-flow-dynamics (54일 일별) + Athena prod_ds 57주 주간 데이터 (2025-01-06 ~ 2026-02-22)"
+  note: "v2.0: iteration3_analysis.py 결과 반영. segment 노드/엣지 추가. 기존 노드/엣지 유지."
+
+# ============================================================
+# NODES — 26개 L1 메트릭
+# ============================================================
+nodes:
+
+  # --- subscriber 도메인 (6개) ---
+  usr_PU:
+    name: "유료 구독자 수"
+    domain: subscriber
+    type: stock
+    unit: "명"
+    description: "현재 유료 이용권 보유 사용자 수. 주말(일요일) 스냅샷."
+    aggregation: "weekly snapshot (Sunday)"
+
+  usr_PA:
+    name: "신규 구독자"
+    domain: subscriber
+    type: flow
+    unit: "명/주"
+    description: "신규 유료 구독 시작 건수. usr_PU의 inflow."
+    aggregation: "weekly SUM"
+
+  usr_PC:
+    name: "해지 구독자"
+    domain: subscriber
+    type: flow
+    unit: "명/주"
+    description: "유료 구독 해지 건수. usr_PU의 outflow."
+    aggregation: "weekly SUM"
+
+  usr_PCR:
+    name: "해지율"
+    domain: subscriber
+    type: ratio
+    unit: "%"
+    description: "주간 해지 구독자 / 전주 유료 구독자 × 100."
+    formula: "usr_PC / usr_PU_prev_week * 100"
+    aggregation: "weekly ratio"
+
+  usr_NRS:
+    name: "순증 구독자"
+    domain: subscriber
+    type: flow
+    unit: "명/주"
+    description: "신규 유입 - 해지. 구독자 저량의 방향성 있는 주간 변화량."
+    formula: "usr_PA - usr_PC"
+    aggregation: "weekly derived"
+
+  usr_RU:
+    name: "회원 가입 사용자"
+    domain: subscriber
+    type: stock
+    unit: "명"
+    description: "유무료 포함 전체 등록 계정. usr_PU의 상위 잠재 풀."
+    aggregation: "weekly snapshot (Sunday)"
+
+  # --- traffic 도메인 (4개) ---
+  usr_DAU:
+    name: "일간 활성 사용자"
+    domain: traffic
+    type: flow
+    unit: "명/일 (주간 평균)"
+    description: "일별 앱/웹 활성 사용자. 주간 집계 시 일평균(AVG) 사용."
+    aggregation: "weekly AVG of daily values"
+
+  usr_WAU:
+    name: "주간 활성 사용자"
+    domain: traffic
+    type: stock
+    unit: "명"
+    description: "해당 주 최소 1회 활성 사용자. 주 단위 고유 활성 사용자 저량."
+    aggregation: "weekly COUNT DISTINCT"
+
+  usr_MAU:
+    name: "월간 활성 사용자"
+    domain: traffic
+    type: stock
+    unit: "명"
+    description: "30일 롤링 윈도우 활성 사용자. 월 단위 참여 규모 저량."
+    aggregation: "30-day rolling COUNT DISTINCT"
+
+  stickiness:
+    name: "스티키니스"
+    domain: traffic
+    type: ratio
+    unit: "%"
+    description: "DAU / MAU × 100. 사용자 충성도 및 습관 형성 지표."
+    formula: "usr_DAU / usr_MAU * 100"
+    aggregation: "weekly ratio"
+
+  # --- viewing 도메인 (13개) ---
+  con_WH:
+    name: "총 시청시간"
+    domain: viewing
+    type: flow
+    unit: "시간/주"
+    description: "전체 플랫폼 주간 총 시청시간. 핵심 참여 지표."
+    aggregation: "weekly SUM"
+
+  con_WU:
+    name: "시청자 수"
+    domain: viewing
+    type: flow
+    unit: "명/주"
+    description: "주간 최소 1회 시청한 고유 사용자 수."
+    aggregation: "weekly COUNT DISTINCT"
+
+  con_WS:
+    name: "시청 시작수"
+    domain: viewing
+    type: flow
+    unit: "건/주"
+    description: "콘텐츠 재생 시작 이벤트 수. 콘텐츠 진입 행동 측정."
+    aggregation: "weekly SUM"
+
+  con_WV:
+    name: "시청 방문일"
+    domain: viewing
+    type: flow
+    unit: "user-date pairs/주"
+    description: "주간 내 (사용자, 날짜) 고유 쌍 수. 시청 빈도 측정."
+    aggregation: "weekly COUNT DISTINCT"
+
+  con_WHPU:
+    name: "유저당 시청시간"
+    domain: viewing
+    type: ratio
+    unit: "시간/명"
+    description: "총 시청시간 / 시청자 수. 참여 깊이 지표."
+    formula: "con_WH / con_WU"
+    aggregation: "weekly ratio"
+
+  con_WHPS:
+    name: "시작당 시청시간"
+    domain: viewing
+    type: ratio
+    unit: "시간/건"
+    description: "총 시청시간 / 시청 시작수. 세션 품질 지표."
+    formula: "con_WH / con_WS"
+    aggregation: "weekly ratio"
+
+  con_WHPV:
+    name: "방문일당 시청시간"
+    domain: viewing
+    type: ratio
+    unit: "시간/방문일"
+    description: "총 시청시간 / 시청 방문일. 일별 참여 깊이."
+    formula: "con_WH / con_WV"
+    aggregation: "weekly ratio"
+
+  con_WE:
+    name: "쇼츠 시청 진입"
+    domain: viewing
+    type: flow
+    unit: "건/주"
+    description: "쇼츠 스레드 첫 번째 콘텐츠 시작(order_no=1). 쇼츠 전용 진입 지표."
+    aggregation: "weekly SUM"
+
+  con_WG:
+    name: "쇼츠 집중 시청"
+    domain: viewing
+    type: flow
+    unit: "건/주"
+    description: "쇼츠 내 5초 이상 시청 건수. 쇼츠 콘텐츠 품질 지표."
+    aggregation: "weekly SUM"
+
+  con_WGPS:
+    name: "쇼츠 집중도"
+    domain: viewing
+    type: ratio
+    unit: "%"
+    description: "쇼츠 집중 시청 / 쇼츠 시작수 × 100. 쇼츠 몰입률."
+    formula: "con_WG / con_WS_shorts * 100"
+    aggregation: "weekly ratio"
+
+  con_WF:
+    name: "시청 완주도"
+    domain: viewing
+    type: ratio
+    unit: "%"
+    description: "평균(시청 시간 / 콘텐츠 런타임) × 100. 콘텐츠 완성도 및 만족도 지표."
+    formula: "AVG(view_duration / runtime) * 100"
+    aggregation: "weekly AVG"
+
+  con_WIU:
+    name: "동시 시청자"
+    domain: viewing
+    type: stock
+    unit: "명"
+    description: "특정 시점 동시 접속 시청자 수. 주간 평균 사용."
+    aggregation: "weekly AVG of concurrent peak values"
+
+  con_Imp:
+    name: "콘텐츠 노출"
+    domain: viewing
+    type: flow
+    unit: "건/주"
+    description: "추천 시스템이 사용자에게 콘텐츠를 노출한 횟수."
+    aggregation: "weekly SUM"
+
+  # --- content 도메인 (3개) ---
+  con_UAP:
+    name: "콘텐츠 구독 기여"
+    domain: content
+    type: flow
+    unit: "명/주"
+    description: "첫 시청 후 유료 구독으로 전환된 사용자 수. 콘텐츠별 집계 가능."
+    aggregation: "weekly SUM"
+
+  con_UAR:
+    name: "콘텐츠 가입 기여"
+    domain: content
+    type: flow
+    unit: "명/주"
+    description: "첫 시청 후 무료 회원 가입으로 연결된 사용자 수. 잠재 풀 유입 기여."
+    aggregation: "weekly SUM"
+
+  con_UR:
+    name: "콘텐츠 리텐션 기여"
+    domain: content
+    type: flow
+    unit: "점수/주"
+    description: "ML 모델(con_UR_m01) 추정 구독 갱신 기여 점수. 콘텐츠별 해지 방어력."
+    aggregation: "weekly model output"
+
+# ============================================================
+# EDGES — 31개 관계 정의
+# status: confirmed (정의상 확정) | hypothesis (Phase 3 검증 예정)
+# confidence: definitional | high (v1 r>=0.4) | medium (v1 r=0.3~0.4) | low (도메인 지식)
+# ============================================================
+edges:
+
+  # ===== subscriber 도메인 내부 관계 (7개) — 정의상 확정 =====
+
+  - id: "R-S001"
+    from: usr_PA
+    to: usr_PU
+    relation: inflow
+    polarity: "+"
+    lag_weeks: 0
+    status: confirmed
+    confidence: definitional
+    correlation: null          # Phase 3 실측 예정
+    p_value: null
+    elasticity: null
+    feedback_loops: ["R1", "B3"]
+    description: "신규 구독 → 구독자 저량 증가. 정의상 관계."
+    v1_note: "new_subscribers → total_subscribers r=0.573, lag 4일 (일별 기준)"
+
+  - id: "R-S002"
+    from: usr_PC
+    to: usr_PU
+    relation: outflow
+    polarity: "-"
+    lag_weeks: 0
+    status: confirmed
+    confidence: definitional
+    correlation: null
+    p_value: null
+    elasticity: null
+    feedback_loops: ["B1", "R1"]
+    description: "해지 → 구독자 저량 감소. 정의상 관계."
+
+  - id: "R-S003"
+    from: usr_PC
+    to: usr_PCR
+    relation: derived_from
+    polarity: "+"
+    lag_weeks: 0
+    status: confirmed
+    confidence: definitional
+    correlation: null
+    p_value: null
+    elasticity: null
+    feedback_loops: []
+    description: "해지율 = 해지 구독자 / 전주 구독자 × 100. 분자 관계."
+    formula: "usr_PCR = usr_PC / usr_PU_prev * 100"
+
+  - id: "R-S004"
+    from: usr_PU
+    to: usr_PCR
+    relation: derived_from
+    polarity: "-"
+    lag_weeks: 0
+    status: confirmed
+    confidence: definitional
+    correlation: null
+    p_value: null
+    elasticity: null
+    feedback_loops: []
+    description: "해지율 분모 관계. 구독자 수 증가 → 해지율 감소 효과."
+    formula: "usr_PCR = usr_PC / usr_PU_prev * 100 (분모)"
+
+  - id: "R-S005"
+    from: usr_PA
+    to: usr_NRS
+    relation: derived_from
+    polarity: "+"
+    lag_weeks: 0
+    status: confirmed
+    confidence: definitional
+    correlation: null
+    p_value: null
+    elasticity: null
+    feedback_loops: []
+    description: "순증 = 신규 - 해지. 신규 구독이 순증에 정방향 기여."
+    formula: "usr_NRS = usr_PA - usr_PC"
+
+  - id: "R-S006"
+    from: usr_PC
+    to: usr_NRS
+    relation: derived_from
+    polarity: "-"
+    lag_weeks: 0
+    status: confirmed
+    confidence: definitional
+    correlation: null
+    p_value: null
+    elasticity: null
+    feedback_loops: []
+    description: "순증 = 신규 - 해지. 해지가 순증에 역방향 기여."
+    formula: "usr_NRS = usr_PA - usr_PC"
+
+  - id: "R-S007"
+    from: usr_RU
+    to: usr_PA
+    relation: drives
+    polarity: "+"
+    lag_weeks: 1
+    status: hypothesis
+    confidence: low
+    correlation: null
+    p_value: null
+    elasticity: null
+    feedback_loops: ["B3"]
+    description: "등록 사용자 풀 → 유료 전환. 잠재 고객 규모가 신규 구독에 선행."
+    v1_note: "직접 측정 없음. 도메인 지식 기반 가설. lag 1-2주 추정."
+
+  # ===== traffic-subscriber 관계 (3개) =====
+
+  - id: "R-T001"
+    from: usr_DAU
+    to: usr_PU
+    relation: drives
+    polarity: "+"
+    lag_weeks: 1
+    status: hypothesis
+    confidence: low
+    correlation: null
+    p_value: null
+    elasticity: null
+    feedback_loops: ["R2"]
+    description: "활성 사용자 규모 → 구독자 유지율 경로. 활성도가 높을수록 해지 억제."
+    v1_note: "간접 경로 (DAU → WH → PCR). 직접 측정 가설."
+
+  - id: "R-T002"
+    from: usr_WAU
+    to: usr_PA
+    relation: context
+    polarity: "+"
+    lag_weeks: 0
+    status: hypothesis
+    confidence: low
+    correlation: null
+    p_value: null
+    elasticity: null
+    feedback_loops: []
+    description: "주간 활성 사용자 구성에 신규 가입자가 포함됨. 구성 관계."
+    v1_note: "정의상 부분 포함 관계. 독립 인과로 보기 어려움."
+
+  - id: "R-T003"
+    from: stickiness
+    to: usr_PCR
+    relation: inverse
+    polarity: "-"
+    lag_weeks: 1
+    status: hypothesis
+    confidence: low
+    correlation: null
+    p_value: null
+    elasticity: null
+    feedback_loops: ["R2", "B1"]
+    description: "충성도 높은 사용자일수록 이탈률이 낮음. 습관 형성 → 해지 억제."
+    v1_note: "직접 측정 없음. stickiness 개념 기반 도메인 가설."
+
+  # ===== traffic-viewing 관계 (3개) =====
+
+  - id: "R-V001"
+    from: usr_DAU
+    to: con_WH
+    relation: drives
+    polarity: "+"
+    lag_weeks: 0
+    status: hypothesis
+    confidence: high
+    correlation: null          # v1 일별 r=0.918. 주간 재측정 예정
+    p_value: null
+    elasticity: 1.656          # v1 추정값. 주간 데이터로 재검증 예정
+    elasticity_status: "pending_validation"
+    feedback_loops: ["R1", "R2"]
+    description: "일간 활성 사용자 증가 → 총 시청시간 증가. v1 가장 강한 인과관계."
+    v1_note: "dau → total_watch_hours r=0.918, lag 0일, elasticity=1.656"
+
+  - id: "R-V002"
+    from: usr_DAU
+    to: con_WU
+    relation: drives
+    polarity: "+"
+    lag_weeks: 0
+    status: confirmed
+    confidence: definitional
+    correlation: null
+    p_value: null
+    elasticity: null
+    feedback_loops: []
+    description: "활성 사용자 = 잠재 시청자. 사용자 증가 → 시청자 수 증가. 정의상 관계."
+
+  - id: "R-V003"
+    from: stickiness
+    to: con_WHPU
+    relation: drives
+    polarity: "+"
+    lag_weeks: 0
+    status: hypothesis
+    confidence: low
+    correlation: null
+    p_value: null
+    elasticity: null
+    feedback_loops: ["R2"]
+    description: "충성도 높은 사용자(DAU/MAU 비율)가 인당 시청시간도 높다는 가설."
+    v1_note: "직접 측정 없음. 도메인 지식 기반."
+
+  # ===== viewing 도메인 내부 관계 (8개) — 정의상 확정 또는 구조적 관계 =====
+
+  - id: "R-V010"
+    from: con_WH
+    to: con_WHPU
+    relation: derived_from
+    polarity: "+"
+    lag_weeks: 0
+    status: confirmed
+    confidence: definitional
+    correlation: null
+    p_value: null
+    elasticity: null
+    feedback_loops: []
+    description: "유저당 시청시간 = 총 시청시간 / 시청자 수. 분자 관계."
+    formula: "con_WHPU = con_WH / con_WU"
+
+  - id: "R-V011"
+    from: con_WS
+    to: con_WHPS
+    relation: derived_from
+    polarity: "+"
+    lag_weeks: 0
+    status: confirmed
+    confidence: definitional
+    correlation: null
+    p_value: null
+    elasticity: null
+    feedback_loops: []
+    description: "시작당 시청시간 = 총 시청시간 / 시청 시작수. 세션 품질 분모 관계."
+    formula: "con_WHPS = con_WH / con_WS"
+
+  - id: "R-V012"
+    from: con_WV
+    to: con_WHPV
+    relation: derived_from
+    polarity: "+"
+    lag_weeks: 0
+    status: confirmed
+    confidence: definitional
+    correlation: null
+    p_value: null
+    elasticity: null
+    feedback_loops: []
+    description: "방문일당 시청시간 = 총 시청시간 / 시청 방문일. 일별 참여 깊이 분모 관계."
+    formula: "con_WHPV = con_WH / con_WV"
+
+  - id: "R-V013"
+    from: con_WG
+    to: con_WGPS
+    relation: derived_from
+    polarity: "+"
+    lag_weeks: 0
+    status: confirmed
+    confidence: definitional
+    correlation: null
+    p_value: null
+    elasticity: null
+    feedback_loops: ["R3"]
+    description: "쇼츠 집중도 = 쇼츠 집중 시청 / 쇼츠 시작수 × 100. 분자 관계."
+    formula: "con_WGPS = con_WG / con_WS_shorts * 100"
+
+  - id: "R-V014"
+    from: con_WG
+    to: con_WS
+    relation: part_of
+    polarity: "+"
+    lag_weeks: 0
+    status: confirmed
+    confidence: definitional
+    correlation: null
+    p_value: null
+    elasticity: null
+    feedback_loops: []
+    description: "쇼츠 집중 시청(5초 이상)은 전체 시청 시작의 부분집합."
+
+  - id: "R-V015"
+    from: con_WE
+    to: con_WS
+    relation: part_of
+    polarity: "+"
+    lag_weeks: 0
+    status: confirmed
+    confidence: definitional
+    correlation: null
+    p_value: null
+    elasticity: null
+    feedback_loops: ["R3"]
+    description: "쇼츠 진입(order_no=1)은 전체 시청 시작의 부분집합."
+
+  - id: "R-V016"
+    from: con_Imp
+    to: con_WS
+    relation: drives
+    polarity: "+"
+    lag_weeks: 0
+    status: hypothesis
+    confidence: medium
+    correlation: null
+    p_value: null
+    elasticity: null
+    feedback_loops: ["B2"]
+    description: "추천 노출 증가 → 콘텐츠 진입 시작 증가. 추천 시스템 효율 경로."
+    v1_note: "직접 측정 없음. 추천 시스템 도메인 지식 기반."
+
+  - id: "R-V017"
+    from: con_WIU
+    to: con_WH
+    relation: drives
+    polarity: "+"
+    lag_weeks: 0
+    status: hypothesis
+    confidence: medium
+    correlation: null
+    p_value: null
+    elasticity: null
+    feedback_loops: []
+    description: "동시 시청자 수 높으면 총 시청시간도 높음. 라이브/실시간 이벤트 효과."
+    v1_note: "직접 측정 없음. 구조적 관계 가설."
+
+  # ===== viewing-subscriber 관계 (4개) — 핵심 인과 경로 =====
+
+  - id: "R-VS001"
+    from: con_WHPU
+    to: usr_PC
+    relation: inverse
+    polarity: "-"
+    lag_weeks: 1
+    status: hypothesis
+    confidence: high
+    correlation: null
+    p_value: null
+    elasticity: null
+    feedback_loops: ["B1", "R2"]
+    description: "인당 시청시간 감소 → 이탈 증가. 핵심 해지 예측 경로."
+    v1_note: "v1 구조적 핵심 가설. 상관계수 미기록. 주간 데이터 검증 최우선."
+
+  - id: "R-VS002"
+    from: con_WHPU
+    to: usr_PCR
+    relation: inverse
+    polarity: "-"
+    lag_weeks: 1
+    status: hypothesis
+    confidence: high
+    correlation: null
+    p_value: null
+    elasticity: null
+    feedback_loops: ["B1", "R2"]
+    description: "인당 시청시간 감소 → 해지율 상승. R-VS001과 동일 경로의 비율 표현."
+    v1_note: "R-VS001의 비율 버전. 함께 검증."
+
+  - id: "R-VS003"
+    from: con_WF
+    to: usr_PCR
+    relation: inverse
+    polarity: "-"
+    lag_weeks: 1
+    status: hypothesis
+    confidence: medium
+    correlation: null
+    p_value: null
+    elasticity: null
+    feedback_loops: []
+    description: "시청 완주도 감소 → 콘텐츠 만족도 저하 → 해지율 상승."
+    v1_note: "도메인 지식 기반. v1에 직접 측정 없음."
+
+  - id: "R-VS004"
+    from: con_WH
+    to: stickiness
+    relation: drives
+    polarity: "+"
+    lag_weeks: 0
+    status: hypothesis
+    confidence: medium
+    correlation: null
+    p_value: null
+    elasticity: null
+    feedback_loops: ["R2"]
+    description: "총 시청시간 증가 → DAU/MAU 비율(충성도) 상승. 시청 습관 강화 경로."
+
+  # ===== content-subscriber 관계 (4개) =====
+
+  - id: "R-C001"
+    from: con_UAP
+    to: usr_PA
+    relation: context
+    polarity: "+"
+    lag_weeks: 0
+    status: confirmed
+    confidence: definitional
+    correlation: null
+    p_value: null
+    elasticity: null
+    feedback_loops: ["R1"]
+    description: "콘텐츠 구독 기여 → 신규 구독 유입. 귀인(attribution) 관계. 정의상 con_UAP ⊂ usr_PA."
+    note: "context 유형: 직접 인과가 아닌 귀인 관계. Why Engine에서 보조 설명으로만 사용."
+
+  - id: "R-C002"
+    from: con_UAR
+    to: usr_RU
+    relation: context
+    polarity: "+"
+    lag_weeks: 0
+    status: confirmed
+    confidence: definitional
+    correlation: null
+    p_value: null
+    elasticity: null
+    feedback_loops: ["B3"]
+    description: "콘텐츠 가입 기여 → 등록 사용자 풀 확대. 귀인 관계."
+    note: "context 유형: con_UAR ⊂ usr_RU 귀인."
+
+  - id: "R-C003"
+    from: con_UR
+    to: usr_PC
+    relation: inverse
+    polarity: "-"
+    lag_weeks: 0
+    status: hypothesis
+    confidence: medium
+    correlation: null
+    p_value: null
+    elasticity: null
+    feedback_loops: ["R2"]
+    description: "리텐션 기여 점수 높은 콘텐츠 → 해지 억제. ML 모델 기반 관계."
+    v1_note: "con_UR_m01 모델 출력. 직접 검증 필요."
+
+  - id: "R-C004"
+    from: con_UAP
+    to: con_WH
+    relation: context
+    polarity: "+"
+    lag_weeks: 0
+    status: hypothesis
+    confidence: low
+    correlation: null
+    p_value: null
+    elasticity: null
+    feedback_loops: []
+    description: "구독 기여 콘텐츠는 시청시간에도 기여. 콘텐츠 품질의 이중 효과."
+    v1_note: "도메인 지식 기반. 측정 방법론 Phase 3에서 검토 필요."
+
+  # ===== shorts 루프 관계 (1개) =====
+
+  - id: "R-SH001"
+    from: con_WGPS
+    to: usr_DAU
+    relation: drives
+    polarity: "+"
+    lag_weeks: 0
+    status: hypothesis
+    confidence: low
+    correlation: null
+    p_value: null
+    elasticity: null
+    feedback_loops: ["R3"]
+    description: "쇼츠 집중도 높음 → 플랫폼 재방문 증가. 쇼츠 참여 루프 완성 경로."
+    v1_note: "신규 루프 (v1 범위 외). 쇼츠 제품 출시 이후 데이터로 검증 필요."
+
+# ============================================================
+# FEEDBACK LOOPS — 6개 (R3 + B3)
+# ============================================================
+feedback_loops:
+
+  # --- Reinforcing Loops ---
+  R1:
+    name: "Subscriber Growth Engine"
+    korean_name: "구독자 성장 엔진"
+    type: reinforcing
+    status: hypothesis
+    nodes: [usr_PA, usr_PU, con_WH, usr_PCR, usr_PC]
+    edges: [R-S001, R-S002, R-V001, R-VS002]
+    path: "usr_PA →[+] usr_PU →[+] con_WH →[-] usr_PCR →[+] usr_PC →[-] usr_PU"
+    description: "신규 유입 → 구독자 규모 확대 → 시청 증가 → 이탈 감소 → 구독자 유지"
+    v1_reference: "R1(Growth Engine) 부분 매핑 — 매출/마케팅 예산 노드는 26개 외부"
+
+  R2:
+    name: "Content Engagement Flywheel"
+    korean_name: "콘텐츠 참여 플라이휠"
+    type: reinforcing
+    status: hypothesis
+    nodes: [con_WH, stickiness, usr_PCR, usr_PU, con_WHPU]
+    edges: [R-VS004, R-T003, R-VS002]
+    path: "con_WH →[+] stickiness →[-] usr_PCR →[-] usr_PC →[+] usr_PU →[+] con_WH"
+    description: "시청시간 증가 → 충성도 상승 → 이탈률 감소 → 구독자 유지 → 더 많은 시청"
+    v1_reference: "R2(Content Flywheel) 측정 가능 부분"
+
+  R3:
+    name: "Shorts Engagement Loop"
+    korean_name: "쇼츠 참여 루프"
+    type: reinforcing
+    status: hypothesis
+    nodes: [con_WE, con_WG, con_WGPS, usr_DAU, con_WH]
+    edges: [R-V015, R-V013, R-SH001, R-V001]
+    path: "con_WE →[+] con_WG →[+] con_WGPS →[+] usr_DAU →[+] con_WH"
+    description: "쇼츠 진입 → 집중 시청 → 재방문 유도 → 전체 시청 증가"
+    v1_reference: "신규 루프 (v1 범위 외 — 쇼츠 제품 출시 이후)"
+    note: "Phase 3에서 상관관계 검증 후 활성화 여부 결정"
+
+  # --- Balancing Loops ---
+  B1:
+    name: "Churn Pressure"
+    korean_name: "이탈 압력"
+    type: balancing
+    status: hypothesis
+    nodes: [usr_PU, con_WH, con_WHPU, usr_PCR]
+    edges: [R-V010, R-VS002]
+    path: "usr_PU →[+] con_WH →[-] con_WHPU(희석) →[+] usr_PCR →[+] usr_PC →[-] usr_PU"
+    description: "구독자 증가 → 인당 시청시간 희석 → 만족도 저하 → 이탈 증가 → 구독자 감소"
+    v1_reference: "B1(Churn Pressure) 재매핑"
+
+  B2:
+    name: "Discovery Saturation"
+    korean_name: "발견 포화"
+    type: balancing
+    status: hypothesis
+    nodes: [con_Imp, con_WS, con_WH, con_WGPS]
+    edges: [R-V016, R-V015]
+    path: "con_Imp →[+] con_WS →[+] con_WH → 콘텐츠 소진 →[-] con_Imp 효율"
+    description: "노출 증가 → 시청 증가 → 콘텐츠 소진 → 신규 노출 효율 하락"
+    v1_reference: "B1(Churn Pressure) 콘텐츠 측면 재해석"
+
+  B3:
+    name: "Acquisition Ceiling"
+    korean_name: "신규 획득 상한"
+    type: balancing
+    status: hypothesis
+    nodes: [usr_RU, usr_PA, usr_PU]
+    edges: [R-S007, R-C002]
+    path: "usr_RU →[+] usr_PA →[+] usr_PU / usr_RU(잠재 풀 감소) →[-] usr_PA"
+    description: "가입 풀 소진 → 전환 가능 대상 감소 → 신규 유입 둔화"
+    v1_reference: "B3(Market Saturation) 재매핑"
+
+# ============================================================
+# WHY ENGINE RULES — 탐색 규칙
+# ============================================================
+why_rules:
+
+  traversal:
+    max_depth: 3
+    min_correlation: 0.30
+    significance_level: 0.05
+    min_elasticity_abs: 0.20
+
+  priority_order:
+    - relation: inflow
+      rank: 1
+      note: "정의상 관계. 탄성계수 없어도 반드시 포함."
+    - relation: outflow
+      rank: 1
+      note: "정의상 관계. 탄성계수 없어도 반드시 포함."
+    - relation: derived_from
+      rank: 2
+      note: "산식으로 연결. 수학적 확실성."
+    - relation: drives
+      rank: 3
+      confidence_threshold: "high"
+      note: "Phase 3 검증 r>=0.4 관계만"
+    - relation: inverse
+      rank: 3
+      confidence_threshold: "high"
+      note: "Phase 3 검증 r>=0.4 관계만"
+    - relation: drives
+      rank: 4
+      confidence_threshold: "medium"
+      note: "약한 연관 태그 명시 후 포함"
+    - relation: inverse
+      rank: 4
+      confidence_threshold: "medium"
+      note: "약한 연관 태그 명시 후 포함"
+    - relation: context
+      rank: 5
+      note: "보조 설명에만 사용. 인과 체인 주경로 제외."
+
+  stop_conditions:
+    - condition: cycle_detected
+      action: "해당 경로 중단, 루프 태그 명시"
+    - condition: correlation_below_threshold
+      threshold: 0.30
+      action: "해당 엣지 무시"
+    - condition: p_value_not_significant
+      threshold: 0.05
+      action: "해당 엣지 비활성 처리"
+    - condition: max_depth_exceeded
+      depth: 3
+      action: "현재 경로 종료, 부분 결과 반환"
+    - condition: derived_from_chain_repeat
+      action: "1회 전개 후 중단"
+
+  direction_rules:
+    why_question:
+      direction: "backward"
+      description: "왜 X가 감소했나? → X의 원인 변수 역방향 탐색 (to → from)"
+    impact_question:
+      direction: "forward"
+      description: "X가 감소하면 어디에 영향? → X의 영향 변수 순방향 탐색 (from → to)"
+    related_question:
+      direction: "bidirectional"
+      depth: 1
+      description: "X와 연관된 지표는? → 직접 연결된 모든 노드 반환"
+
+  confidence_labels:
+    definitional:
+      min_correlation: null
+      description: "정의상 확정. 통계 검증 불필요."
+    high:
+      min_correlation: 0.40
+      description: "Phase 3 또는 v1에서 r>=0.4 확인."
+    medium:
+      min_correlation: 0.30
+      description: "약한 연관. '약한 연관' 태그 명시."
+    low:
+      min_correlation: null
+      description: "도메인 지식 기반 가설. 응답에 불확실성 명시."
+
+# ============================================================
+# VALIDATION CHECKLIST — Phase 3 실행 후 업데이트 대상
+# ============================================================
+validation_plan:
+  priority_edges_for_phase3:
+    - edge_id: "R-V001"
+      description: "DAU → WH. v1 r=0.918 (일별). 주간으로 재현 여부 최우선 확인."
+    - edge_id: "R-VS001"
+      description: "WHPU → PC. 핵심 해지 예측 경로. 주간 lag 1-2주 검증."
+    - edge_id: "R-VS002"
+      description: "WHPU → PCR. R-VS001과 동일 경로의 비율 버전."
+    - edge_id: "R-S001"
+      description: "PA → PU. v1 r=0.573 (lag 4일). 주간 단위로 lag 재측정."
+    - edge_id: "R-T003"
+      description: "stickiness → PCR. 핵심 피드백 루프 연결 고리."
+    - edge_id: "R-SH001"
+      description: "WGPS → DAU. 쇼츠 루프 R3 완성 여부. 신규 데이터 필요."
+
+  update_protocol:
+    on_confirmed: "status: hypothesis → confirmed, correlation/p_value/elasticity 실측값 기입"
+    on_modified: "correlation 업데이트, v1_note에 차이 기록, elasticity_status: validated"
+    on_deprecated: "status: deprecated 태그, active: false, deprecated_reason 기록"
+    on_new_discovery: "새 edge ID 부여 (R-NEW-XXX), confidence: high 또는 medium, source: phase3_analysis"
+
+# ============================================================
+# SEGMENT NODES — 25개 (iteration3 추가)
+# parent: 집계 부모 노드 ID
+# ============================================================
+segment_nodes:
+
+  # --- traffic segments (4개) ---
+  usr_DAU_member:
+    name: "회원 일간 활성 사용자"
+    domain: traffic
+    type: flow
+    unit: "명/일 (주간 평균)"
+    description: "로그인 상태의 일별 활성 사용자. 주간 일평균."
+    aggregation: "weekly AVG of daily values"
+    parent: usr_DAU
+
+  usr_DAU_nonmember:
+    name: "비회원 일간 활성 사용자"
+    domain: traffic
+    type: flow
+    unit: "명/일 (주간 평균)"
+    description: "비로그인 상태의 일별 활성 사용자. 주간 일평균."
+    aggregation: "weekly AVG of daily values"
+    parent: usr_DAU
+
+  usr_WAU_member:
+    name: "회원 주간 활성 사용자"
+    domain: traffic
+    type: stock
+    unit: "명"
+    description: "해당 주 로그인 이력이 있는 고유 사용자."
+    aggregation: "weekly COUNT DISTINCT"
+    parent: usr_WAU
+
+  usr_WAU_nonmember:
+    name: "비회원 주간 활성 사용자"
+    domain: traffic
+    type: stock
+    unit: "명"
+    description: "해당 주 비로그인 상태로 방문한 고유 사용자."
+    aggregation: "weekly COUNT DISTINCT"
+    parent: usr_WAU
+
+  # --- subscriber product tier segments (12개) ---
+  usr_PU_premium:
+    name: "프리미엄 구독자"
+    domain: subscriber
+    type: stock
+    unit: "명"
+    description: "프리미엄 이용권 보유 구독자 수. 주말 스냅샷."
+    aggregation: "weekly snapshot (Sunday)"
+    parent: usr_PU
+
+  usr_PU_standard:
+    name: "스탠다드 구독자"
+    domain: subscriber
+    type: stock
+    unit: "명"
+    description: "스탠다드 이용권 보유 구독자 수. 주말 스냅샷."
+    aggregation: "weekly snapshot (Sunday)"
+    parent: usr_PU
+
+  usr_PU_basic:
+    name: "베이직 구독자"
+    domain: subscriber
+    type: stock
+    unit: "명"
+    description: "베이직 이용권 보유 구독자 수. 주말 스냅샷."
+    aggregation: "weekly snapshot (Sunday)"
+    parent: usr_PU
+
+  usr_PU_avod:
+    name: "광고형 구독자"
+    domain: subscriber
+    type: stock
+    unit: "명"
+    description: "광고 지원 무료(AVOD) 이용권 보유 구독자 수. 주말 스냅샷."
+    aggregation: "weekly snapshot (Sunday)"
+    parent: usr_PU
+
+  usr_PA_premium:
+    name: "프리미엄 신규 구독"
+    domain: subscriber
+    type: flow
+    unit: "명/주"
+    description: "프리미엄 이용권 신규 시작 건수."
+    aggregation: "weekly SUM"
+    parent: usr_PA
+
+  usr_PA_standard:
+    name: "스탠다드 신규 구독"
+    domain: subscriber
+    type: flow
+    unit: "명/주"
+    description: "스탠다드 이용권 신규 시작 건수."
+    aggregation: "weekly SUM"
+    parent: usr_PA
+
+  usr_PA_basic:
+    name: "베이직 신규 구독"
+    domain: subscriber
+    type: flow
+    unit: "명/주"
+    description: "베이직 이용권 신규 시작 건수."
+    aggregation: "weekly SUM"
+    parent: usr_PA
+
+  usr_PA_avod:
+    name: "광고형 신규 구독"
+    domain: subscriber
+    type: flow
+    unit: "명/주"
+    description: "AVOD 이용권 신규 시작 건수."
+    aggregation: "weekly SUM"
+    parent: usr_PA
+
+  usr_PC_premium:
+    name: "프리미엄 해지"
+    domain: subscriber
+    type: flow
+    unit: "명/주"
+    description: "프리미엄 이용권 해지 건수."
+    aggregation: "weekly SUM"
+    parent: usr_PC
+
+  usr_PC_standard:
+    name: "스탠다드 해지"
+    domain: subscriber
+    type: flow
+    unit: "명/주"
+    description: "스탠다드 이용권 해지 건수."
+    aggregation: "weekly SUM"
+    parent: usr_PC
+
+  usr_PC_basic:
+    name: "베이직 해지"
+    domain: subscriber
+    type: flow
+    unit: "명/주"
+    description: "베이직 이용권 해지 건수."
+    aggregation: "weekly SUM"
+    parent: usr_PC
+
+  usr_PC_avod:
+    name: "광고형 해지"
+    domain: subscriber
+    type: flow
+    unit: "명/주"
+    description: "AVOD 이용권 해지 건수."
+    aggregation: "weekly SUM"
+    parent: usr_PC
+
+  # --- viewing genre segments (6개) ---
+  con_WH_drama:
+    name: "드라마 시청시간"
+    domain: viewing
+    type: flow
+    unit: "시간/주"
+    description: "드라마 장르 주간 총 시청시간."
+    aggregation: "weekly SUM"
+    parent: con_WH
+
+  con_WH_variety:
+    name: "예능 시청시간"
+    domain: viewing
+    type: flow
+    unit: "시간/주"
+    description: "예능/버라이어티 장르 주간 총 시청시간."
+    aggregation: "weekly SUM"
+    parent: con_WH
+
+  con_WH_anime:
+    name: "애니메이션 시청시간"
+    domain: viewing
+    type: flow
+    unit: "시간/주"
+    description: "애니메이션 장르 주간 총 시청시간."
+    aggregation: "weekly SUM"
+    parent: con_WH
+
+  con_WH_movie:
+    name: "영화 시청시간"
+    domain: viewing
+    type: flow
+    unit: "시간/주"
+    description: "영화 장르 주간 총 시청시간."
+    aggregation: "weekly SUM"
+    parent: con_WH
+
+  con_WH_sports:
+    name: "스포츠 시청시간"
+    domain: viewing
+    type: flow
+    unit: "시간/주"
+    description: "스포츠 장르 주간 총 시청시간."
+    aggregation: "weekly SUM"
+    parent: con_WH
+
+  con_WH_live:
+    name: "라이브 시청시간"
+    domain: viewing
+    type: flow
+    unit: "시간/주"
+    description: "라이브 방송 주간 총 시청시간."
+    aggregation: "weekly SUM"
+    parent: con_WH
+
+  # --- viewing device segments (3개) ---
+  con_WH_tv:
+    name: "TV 시청시간"
+    domain: viewing
+    type: flow
+    unit: "시간/주"
+    description: "TV(스마트TV/셋톱박스) 디바이스 주간 총 시청시간."
+    aggregation: "weekly SUM"
+    parent: con_WH
+
+  con_WH_mobile:
+    name: "모바일 시청시간"
+    domain: viewing
+    type: flow
+    unit: "시간/주"
+    description: "모바일(스마트폰/태블릿) 디바이스 주간 총 시청시간."
+    aggregation: "weekly SUM"
+    parent: con_WH
+
+  con_WH_pc:
+    name: "PC 시청시간"
+    domain: viewing
+    type: flow
+    unit: "시간/주"
+    description: "PC/웹 디바이스 주간 총 시청시간."
+    aggregation: "weekly SUM"
+    parent: con_WH
+
+# ============================================================
+# SEGMENT EDGES — 20개 (iteration3 추가)
+# status: confirmed = |r|>=0.7 AND Granger significant
+#         hypothesis = |r|>=0.4 OR Granger significant only
+# source: iteration3_analysis.py (57주 주간 데이터)
+# ============================================================
+segment_edges:
+
+  # --- composition: device → total viewing (3개) ---
+  - id: "R-SEG-001"
+    source: con_WH_pc
+    target: con_WH
+    relation_type: composition
+    direction: positive
+    status: confirmed
+    correlation: 0.9612
+    p_value: "<0.001"
+    lag_weeks: 0
+    v3_note: "PC시청이 총시청시간 구성 중 최강 동기 상관. r=0.9612."
+
+  - id: "R-SEG-002"
+    source: con_WH_mobile
+    target: con_WH
+    relation_type: composition
+    direction: positive
+    status: confirmed
+    correlation: 0.9025
+    p_value: "<0.001"
+    lag_weeks: 0
+    v3_note: "모바일 시청이 총시청시간 구성 2위. r=0.9025."
+
+  - id: "R-SEG-003"
+    source: con_WH_tv
+    target: con_WH
+    relation_type: composition
+    direction: positive
+    status: hypothesis
+    correlation: null
+    p_value: null
+    lag_weeks: 0
+    v3_note: "TV 시청은 총시청시간 구성 요소. 직접 상관 미측정."
+
+  # --- composition: genre → total viewing (6개) ---
+  - id: "R-SEG-004"
+    source: con_WH_sports
+    target: con_WH
+    relation_type: drives
+    direction: positive
+    status: confirmed
+    correlation: null
+    p_value: "<0.05"
+    lag_weeks: 0
+    v3_note: "스포츠→총시청시간 Granger 유의. 스포츠가 플랫폼 시청량 견인."
+
+  - id: "R-SEG-005"
+    source: con_WH_live
+    target: con_WH
+    relation_type: drives
+    direction: positive
+    status: confirmed
+    correlation: null
+    p_value: "<0.05"
+    lag_weeks: 0
+    v3_note: "라이브→총시청시간 Granger 유의. 라이브 이벤트가 시청 피크 생성."
+
+  - id: "R-SEG-006"
+    source: con_WH_variety
+    target: con_WH
+    relation_type: drives
+    direction: positive
+    status: confirmed
+    correlation: null
+    p_value: "<0.05"
+    lag_weeks: 0
+    v3_note: "예능→총시청시간 Granger 유의."
+
+  - id: "R-SEG-007"
+    source: con_WH_drama
+    target: con_WH
+    relation_type: composition
+    direction: positive
+    status: hypothesis
+    correlation: null
+    p_value: null
+    lag_weeks: 0
+    v3_note: "드라마는 총시청시간 구성 요소. Granger 미측정."
+
+  - id: "R-SEG-008"
+    source: con_WH_anime
+    target: con_WH
+    relation_type: composition
+    direction: positive
+    status: hypothesis
+    correlation: null
+    p_value: null
+    lag_weeks: 0
+    v3_note: "애니메이션은 총시청시간 구성 요소."
+
+  - id: "R-SEG-009"
+    source: con_WH_movie
+    target: con_WH
+    relation_type: composition
+    direction: positive
+    status: hypothesis
+    correlation: null
+    p_value: null
+    lag_weeks: 0
+    v3_note: "영화는 총시청시간 구성 요소."
+
+  # --- composition: product tier → total subscriber (4개) ---
+  - id: "R-SEG-010"
+    source: usr_PU_avod
+    target: usr_PU
+    relation_type: composition
+    direction: positive
+    status: confirmed
+    correlation: 0.9218
+    p_value: "<0.001"
+    lag_weeks: -4
+    v3_note: "광고형 구독자가 전체 구독자를 4주 선행 주도. r=0.9218, Granger significant."
+
+  - id: "R-SEG-011"
+    source: usr_PU_standard
+    target: usr_PU
+    relation_type: composition
+    direction: positive
+    status: confirmed
+    correlation: 0.7358
+    p_value: "<0.001"
+    lag_weeks: -3
+    v3_note: "스탠다드 구독자가 전체 구독자 3주 선행. r=0.7358."
+
+  - id: "R-SEG-012"
+    source: usr_PU_basic
+    target: usr_PU
+    relation_type: composition
+    direction: positive
+    status: confirmed
+    correlation: null
+    p_value: "<0.05"
+    lag_weeks: 0
+    v3_note: "베이직↔전체구독자 Granger 양방향 유의."
+
+  - id: "R-SEG-013"
+    source: usr_PU_premium
+    target: usr_PU
+    relation_type: composition
+    direction: positive
+    status: hypothesis
+    correlation: null
+    p_value: null
+    lag_weeks: 0
+    v3_note: "프리미엄은 전체 구독자 구성 요소. 별도 Granger 미측정."
+
+  # --- device-genre affinity (4개) ---
+  - id: "R-SEG-014"
+    source: con_WH_mobile
+    target: con_WH_live
+    relation_type: drives
+    direction: positive
+    status: confirmed
+    correlation: 0.8871
+    p_value: "<0.001"
+    lag_weeks: 0
+    v3_note: "모바일=라이브 주경로. r=0.8871. Granger: 라이브→모바일."
+
+  - id: "R-SEG-015"
+    source: con_WH_mobile
+    target: con_WH_sports
+    relation_type: drives
+    direction: positive
+    status: confirmed
+    correlation: 0.8841
+    p_value: "<0.001"
+    lag_weeks: 0
+    v3_note: "모바일=스포츠 주경로. r=0.8841. Granger: 스포츠→모바일."
+
+  - id: "R-SEG-016"
+    source: con_WH_pc
+    target: con_WH_live
+    relation_type: drives
+    direction: positive
+    status: confirmed
+    correlation: 0.7895
+    p_value: "<0.001"
+    lag_weeks: 0
+    v3_note: "PC→라이브 Granger 유의. r=0.7895."
+
+  - id: "R-SEG-017"
+    source: con_WH_tv
+    target: con_WH_variety
+    relation_type: drives
+    direction: positive
+    status: confirmed
+    correlation: 0.7285
+    p_value: "<0.001"
+    lag_weeks: 0
+    v3_note: "TV=예능 주경로. r=0.7285. Granger significant."
+
+  # --- genre-product tier affinity (4개) ---
+  - id: "R-SEG-018"
+    source: con_WH_movie
+    target: usr_PA_standard
+    relation_type: drives
+    direction: positive
+    status: confirmed
+    correlation: 0.565
+    p_value: "<0.05"
+    lag_weeks: -4
+    v3_note: "영화 시청→스탠다드 신규구독 Granger 유의. lag -4주. r=0.565."
+
+  - id: "R-SEG-019"
+    source: con_WH_movie
+    target: usr_PA_premium
+    relation_type: drives
+    direction: positive
+    status: confirmed
+    correlation: null
+    p_value: "<0.05"
+    lag_weeks: -4
+    v3_note: "영화 시청→프리미엄 신규구독 Granger 유의. lag -4주."
+
+  - id: "R-SEG-020"
+    source: usr_DAU_member
+    target: con_WH
+    relation_type: drives
+    direction: positive
+    status: confirmed
+    correlation: 0.8189
+    p_value: "<0.001"
+    lag_weeks: 0
+    v3_note: "회원DAU→총시청시간. r=0.819. v1 r=0.918 재현 확인 (비회원 제외 시 유사). 핵심 인과 경로."

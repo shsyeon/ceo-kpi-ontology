@@ -1,0 +1,7 @@
+x,y,pearson_r,p_value,strength,significant
+usr_DAU,con_WH,0.8457,0.0,Strong,True
+usr_PA,usr_PU,0.3369,0.006896,Weak,True
+usr_PC,usr_PU,0.0687,0.603018,Negligible,False
+usr_PU,usr_DAU,0.2403,0.061619,Weak,False
+con_WH,usr_PC,-0.2061,0.111777,Weak,False
+stickiness,usr_PCR,-0.3755,0.002222,Weak,True

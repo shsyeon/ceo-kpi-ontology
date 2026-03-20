@@ -1,0 +1,138 @@
+{
+  "method": "4-week moving average detrending",
+  "description": "원본에서 4주 이동평균(trend)을 제거한 residual 기반 분석",
+  "pairs": [
+    {
+      "x": "usr_DAU",
+      "x_kr": "DAU",
+      "y": "usr_PU",
+      "y_kr": "구독자수",
+      "original": {
+        "pearson_r": 0.2403,
+        "p_value": 0.06676
+      },
+      "detrended": {
+        "pearson_r": 0.2823,
+        "p_value": 0.03506,
+        "n_obs": 56
+      },
+      "detrended_lag": {
+        "best_lag": 4,
+        "best_r": -0.3269,
+        "lag_profile": {
+          "lag_-4": -0.0762,
+          "lag_-3": 0.0608,
+          "lag_-2": 0.0632,
+          "lag_-1": -0.0043,
+          "lag_0": 0.2823,
+          "lag_1": 0.1541,
+          "lag_2": 0.0446,
+          "lag_3": -0.0118,
+          "lag_4": -0.3269
+        }
+      },
+      "granger_detrended": {
+        "lag_1": {
+          "f_stat": 3.6717,
+          "p_value": 0.0608,
+          "significant": false
+        },
+        "lag_2": {
+          "f_stat": 1.8034,
+          "p_value": 0.1755,
+          "significant": false
+        }
+      },
+      "trend_effect": -0.042,
+      "interpretation": "원본 r=0.240 → detrended r=0.282. 트렌드 제거 후에도 상관 유지 → 단기 변동 수준에서 실질적 연관성 존재."
+    },
+    {
+      "x": "stickiness",
+      "x_kr": "충성도",
+      "y": "usr_PCR",
+      "y_kr": "해지율",
+      "original": {
+        "pearson_r": -0.3755,
+        "p_value": 0.003382
+      },
+      "detrended": {
+        "pearson_r": -0.1358,
+        "p_value": 0.318447,
+        "n_obs": 56
+      },
+      "detrended_lag": {
+        "best_lag": 2,
+        "best_r": 0.2009,
+        "lag_profile": {
+          "lag_-4": 0.0062,
+          "lag_-3": -0.0518,
+          "lag_-2": 0.0298,
+          "lag_-1": -0.0306,
+          "lag_0": -0.1358,
+          "lag_1": -0.1281,
+          "lag_2": 0.2009,
+          "lag_3": -0.1568,
+          "lag_4": 0.0765
+        }
+      },
+      "granger_detrended": {
+        "lag_1": {
+          "f_stat": 0.0451,
+          "p_value": 0.8326,
+          "significant": false
+        },
+        "lag_2": {
+          "f_stat": 0.0418,
+          "p_value": 0.9591,
+          "significant": false
+        }
+      },
+      "trend_effect": 0.2397,
+      "interpretation": "원본 r=-0.376 → detrended r=-0.136. 트렌드 제거 시 상관이 크게 약해짐 → 공통 추세에 의한 허위 상관 가능성."
+    },
+    {
+      "x": "con_UAP",
+      "x_kr": "콘텐츠구독기여",
+      "y": "usr_PA",
+      "y_kr": "신규구독",
+      "original": {
+        "pearson_r": 0.8671,
+        "p_value": 0.0
+      },
+      "detrended": {
+        "pearson_r": 0.9321,
+        "p_value": 0.0,
+        "n_obs": 56
+      },
+      "detrended_lag": {
+        "best_lag": 0,
+        "best_r": 0.9321,
+        "lag_profile": {
+          "lag_-4": -0.1696,
+          "lag_-3": 0.1006,
+          "lag_-2": -0.1868,
+          "lag_-1": -0.1946,
+          "lag_0": 0.9321,
+          "lag_1": -0.1838,
+          "lag_2": -0.2111,
+          "lag_3": 0.0365,
+          "lag_4": -0.0774
+        }
+      },
+      "granger_detrended": {
+        "lag_1": {
+          "f_stat": 0.8106,
+          "p_value": 0.3721,
+          "significant": false
+        },
+        "lag_2": {
+          "f_stat": 0.6522,
+          "p_value": 0.5253,
+          "significant": false
+        }
+      },
+      "trend_effect": -0.065,
+      "interpretation": "원본 r=0.867 → detrended r=0.932. 트렌드 제거 후에도 상관 유지 → 단기 변동 수준에서 실질적 연관성 존재."
+    }
+  ]
+}
